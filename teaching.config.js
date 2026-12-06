@@ -38,10 +38,24 @@ const teachingConfig = {
             }
           ],
           syllabus: [
-            { week: "Week 1-3", topic: "Theory of Plane and Space Curves", description: "Arc length parameterization, Frenet-Serret frame, curvature, and torsion." },
-            { week: "Week 4-7", topic: "Surfaces in R3 and First Fundamental Form", description: "Regular surfaces, tangent plane, first fundamental form, and isometry." },
-            { week: "Week 8-11", topic: "Gauss Map and Second Fundamental Form", description: "Shape operator, normal curvature, principal curvatures, Gauss and mean curvatures." },
-            { week: "Week 12-16", topic: "Intrinsic Geometry & Gauss-Bonnet Theorem", description: "Geodesics, parallel transport, Theorema Egregium, and global Gauss-Bonnet formula." }
+            { week: "Week 1", topic: "Parametrized Curves", description: "Regular curves, reparametrization, and arc length." },
+            { week: "Week 2", topic: "Curvature of Plane Curves", description: "Unit tangent, signed curvature, and examples." },
+            { week: "Week 3", topic: "Space Curves", description: "The Frenet frame, torsion, and the Frenet–Serret equations." },
+            { week: "Week 4", topic: "Local Theory of Curves", description: "The fundamental theorem of space curves and worked examples." },
+            { week: "Week 5", topic: "Regular Surfaces", description: "Local parametrizations, coordinate changes, and examples." },
+            { week: "Week 6", topic: "Tangent Planes and Differentials", description: "Tangent vectors and the differential of a map between surfaces." },
+            { week: "Week 7", topic: "First Fundamental Form", description: "Lengths, angles, and surface area." },
+            { week: "Week 8", topic: "Review of Curves and Surfaces", description: "Practice with Frenet frames, regular surfaces, and the first fundamental form." },
+            { week: "Week 9", topic: "Gauss Map", description: "Unit normals, orientation, and the differential of the Gauss map." },
+            { week: "Week 10", topic: "Second Fundamental Form", description: "Shape operator and normal curvature." },
+            { week: "Week 11", topic: "Principal Curvatures", description: "Principal directions, Gaussian curvature, and mean curvature." },
+            { week: "Week 12", topic: "Curvature Examples", description: "Compute curvatures for standard surfaces and interpret their signs." },
+            { week: "Week 13", topic: "Isometries and Intrinsic Curvature", description: "Local isometries and the Theorema Egregium." },
+            { week: "Week 14", topic: "Covariant Derivative and Parallel Transport", description: "Tangent vector fields along curves on a surface." },
+            { week: "Week 15", topic: "Geodesics", description: "Geodesic equations and examples on standard surfaces." },
+            { week: "Week 16", topic: "Gauss–Bonnet Theorem", description: "Geodesic curvature and local and global Gauss–Bonnet formulas." },
+            { week: "Week 17", topic: "Synthesis of Surface Geometry", description: "Connect the first fundamental form, Gaussian curvature, and topology." },
+            { week: "Week 18", topic: "Final Oral Reports", description: "Student presentations and discussion." }
           ],
           materials: [
             { title: "Curve Theory", link: "https://sites.google.com/view/curvetheory/home/geometry/curve-theory", type: "webpage", date: "Fall 2026" },
@@ -71,10 +85,24 @@ const teachingConfig = {
             }
           ],
           syllabus: [
-            { week: "Week 1-4", topic: "Euclidean Space & Metric Topology", description: "Open/closed sets, limit points, convergence, and completeness." },
-            { week: "Week 5-8", topic: "Compactness and Connectedness", description: "Heine-Borel theorem, continuous functions on compact sets, uniform continuity." },
-            { week: "Week 9-12", topic: "Multivariable Differentiation", description: "Total derivative, directional derivatives, Taylor series, and extrema." },
-            { week: "Week 13-16", topic: "Inverse and Implicit Function Theorems", description: "Contraction mapping principle, proofs and applications of Inverse/Implicit theorems." }
+            { week: "Week 1", topic: "Real Number System", description: "Order properties, absolute value, and proof techniques." },
+            { week: "Week 2", topic: "Completeness of the Real Numbers", description: "Upper and lower bounds, supremum, and infimum." },
+            { week: "Week 3", topic: "Real Sequences", description: "Limits, uniqueness, and the algebra of limits." },
+            { week: "Week 4", topic: "Monotone Sequences and Subsequences", description: "Monotone convergence and the Bolzano–Weierstrass theorem." },
+            { week: "Week 5", topic: "Cauchy Sequences", description: "The Cauchy criterion and completeness of the real numbers." },
+            { week: "Week 6", topic: "Limits of Functions", description: "Epsilon–delta definitions and limit laws." },
+            { week: "Week 7", topic: "Continuity", description: "Continuity at a point and on an interval." },
+            { week: "Week 8", topic: "Continuous Functions on Closed Intervals", description: "Intermediate and extreme value theorems." },
+            { week: "Week 9", topic: "Uniform Continuity", description: "Pointwise versus uniform continuity and the closed interval theorem." },
+            { week: "Week 10", topic: "Review of Sequences and Continuity", description: "Proof practice on limits, completeness, and continuity." },
+            { week: "Week 11", topic: "Differentiability", description: "The derivative, differentiability and continuity, and differentiation rules." },
+            { week: "Week 12", topic: "Mean Value Theorem", description: "Rolle’s theorem, the mean value theorem, and consequences." },
+            { week: "Week 13", topic: "Taylor’s Theorem", description: "Taylor polynomials, remainder estimates, and applications." },
+            { week: "Week 14", topic: "Riemann Sums and Integrability", description: "Partitions, upper and lower sums, and the integrability criterion." },
+            { week: "Week 15", topic: "Properties of the Riemann Integral", description: "Integrability of continuous functions and basic integral properties." },
+            { week: "Week 16", topic: "Fundamental Theorem of Calculus", description: "The relationship between integration and differentiation." },
+            { week: "Week 17", topic: "Applications of Integration", description: "Substitution, integration by parts, and proof practice." },
+            { week: "Week 18", topic: "Course Review", description: "Synthesis of single-variable limits, continuity, differentiation, and integration." }
           ],
           materials: [
             { title: "Syllabus & Grading Scheme", link: "#", type: "pdf", date: "Fall 2026" },
@@ -103,10 +131,24 @@ const teachingConfig = {
             }
           ],
           syllabus: [
-            { week: "Week 1-4", topic: "", description: "" },
-            { week: "Week 5-8", topic: "", description: "" },
-            { week: "Week 9-12", topic: "", description: "" },
-            { week: "Week 13-16", topic: "", description: "" }
+            { week: "Week 1", topic: "Probability Models", description: "Sample spaces, events, and probability axioms." },
+            { week: "Week 2", topic: "Counting Techniques", description: "Permutations, combinations, and finite probability models." },
+            { week: "Week 3", topic: "Conditional Probability", description: "The multiplication rule, total probability, and Bayes’ theorem." },
+            { week: "Week 4", topic: "Independence", description: "Independent events and repeated trials." },
+            { week: "Week 5", topic: "Discrete Random Variables", description: "Probability mass functions and cumulative distribution functions." },
+            { week: "Week 6", topic: "Expectation and Variance", description: "Expected values, moments, and variance for discrete models." },
+            { week: "Week 7", topic: "Discrete Distributions", description: "Bernoulli, binomial, and hypergeometric distributions." },
+            { week: "Week 8", topic: "Additional Discrete Models", description: "Geometric, negative binomial, and Poisson distributions." },
+            { week: "Week 9", topic: "Continuous Random Variables", description: "Probability densities, cumulative distributions, and expectations." },
+            { week: "Week 10", topic: "Continuous Distributions", description: "Uniform, exponential, and gamma distributions." },
+            { week: "Week 11", topic: "Normal Distribution", description: "Standardization and probability calculations." },
+            { week: "Week 12", topic: "Joint Distributions", description: "Joint probability mass functions and densities." },
+            { week: "Week 13", topic: "Marginal and Conditional Distributions", description: "Marginalization, conditional models, and independence." },
+            { week: "Week 14", topic: "Covariance and Correlation", description: "Joint moments and linear combinations of random variables." },
+            { week: "Week 15", topic: "Functions of Random Variables", description: "Find distributions using the cumulative distribution function." },
+            { week: "Week 16", topic: "Transformations and Sums", description: "Change of variables and convolution for independent random variables." },
+            { week: "Week 17", topic: "Sampling Distributions and Limit Theorems", description: "Distributions of sample means and the central limit theorem." },
+            { week: "Week 18", topic: "Course Review", description: "Integrative problems on probability models and distributions." }
           ],
           materials: [
             { title: "線上互動學機統", link: "https://sites.google.com/view/curvetheory/home/probability", type: "webpage", date: "Fall 2026" },        
