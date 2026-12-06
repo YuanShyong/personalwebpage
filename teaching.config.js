@@ -187,10 +187,10 @@ const teachingConfig = {
       id: "talk-2026-ibs-ncts",
       date: "9-11 Nov 2026",
       event: "NCTS-IBS CGP Joint Workshop 2026",
-      title: "TBA",
+      title: "Bernstein-Type Theorem for Stable Exterior Free-Boundary Minimal Hypersurfaces",
       location: "Taipei, Taiwan",
-      link: "https://ncts.ntu.edu.tw/events_2_detail.php?nid=584",
-      type: "upcoming"
+      link: "https://ncts.ntu.edu.tw/news/Events/conferences/5929?time=past",
+      type: "past"
     },
     {
       id: "talk-2026-hainan",
