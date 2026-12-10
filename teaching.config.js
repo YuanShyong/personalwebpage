@@ -220,9 +220,9 @@ const teachingConfig = {
       id: "talk-2027-TMS",
       date: "18-19 Jan 2027",
       event: "Taiwan Mathematical Society Meeting",
-      title: "TBA",
+      title: "Asymptotic Geometry and Rigidity of Periodic Translating Solitons",
       location: "National Taiwan University, Taipei, Taiwan",
-      link: "",
+      link: "https://sites.google.com/math.ntu.edu.tw/2027-tms-annual-meeting/homepage?authuser=0",
       type: "upcoming"
     },
     {
