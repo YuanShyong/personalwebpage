@@ -131,6 +131,25 @@ const researchConfig = {
   year={2019}
 }`
     },
+     {
+      id: "pub-preprint-lambda",
+      title: "Asymptotic Geometry and Rigidity of Periodic Translating Solitons",
+      authors: "with Jui-En Chang",
+      journal: "Submitted / Preprint",
+      year: "2026",
+      status: "submitted",
+      pdf: "",
+      doi: "",
+      arxiv: "arXiv:2612.10807",
+      abstract: "Investigates asymptotic behaviour and rigidity of periodic translating soliton.",
+      tags: ["Translating Soliton", "Periodic", "Rigidity"],
+      bibtex: `@article{ChangOoi2026,
+  title={Asymptotic Geometry and Rigidity of Periodic Translating Solitons},
+  author={Chang, Jui-En and Ooi, Yuan Shyong},
+  journal={Preprint},
+  year={2026}
+}`
+    },
     {
       id: "pub-preprint-lambda",
       title: "Stability properties and rigidity results of λ-translating hypersurfaces",
