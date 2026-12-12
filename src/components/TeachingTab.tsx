@@ -18,7 +18,7 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
             <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
               01
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
               Teaching Philosophy
             </h2>
           </div>
@@ -35,7 +35,7 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
             <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
               02
             </div>
-            <h3 className="text-xl font-bold uppercase tracking-tight text-white">
+            <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
               Academic Courses & Course Pages
             </h3>
           </div>
@@ -52,7 +52,7 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div>
-                  <h4 className="font-bold text-base sm:text-lg text-white font-mono">{exp.institution}</h4>
+                  <h4 className="font-bold text-base sm:text-lg text-heading font-mono">{exp.institution}</h4>
                   <div className="text-emerald-400 text-xs sm:text-sm font-semibold font-mono">{exp.role}</div>
                 </div>
                 <span className="self-start sm:self-auto text-xs font-semibold font-mono px-3 py-1 bg-slate-800 text-emerald-300 rounded-full border border-slate-700">
@@ -119,7 +119,7 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
         {/* Office Hours */}
         {data.officeHours && (
           <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-md space-y-3 font-mono">
-            <h3 className="text-base font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-2 uppercase tracking-tight">
+            <h3 className="text-base font-bold text-heading flex items-center gap-2 border-b border-slate-800 pb-2 uppercase tracking-tight">
               <i className="fa-solid fa-clock text-emerald-400"></i>
               <span>Office Hours for Students</span>
             </h3>
@@ -127,14 +127,14 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
               <div className="flex items-start gap-2">
                 <i className="fa-solid fa-calendar-days text-emerald-400 mt-1"></i>
                 <div>
-                  <strong className="text-white">Time: </strong>
+                  <strong className="text-heading">Time: </strong>
                   <span>{data.officeHours.time}</span>
                 </div>
               </div>
               <div className="flex items-start gap-2">
                 <i className="fa-solid fa-location-dot text-emerald-400 mt-1"></i>
                 <div>
-                  <strong className="text-white">Location: </strong>
+                  <strong className="text-heading">Location: </strong>
                   <span>{data.officeHours.location}</span>
                 </div>
               </div>
@@ -150,7 +150,7 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
         {/* Student Resources */}
         {data.studentResources && (
           <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-md space-y-3 font-mono">
-            <h3 className="text-base font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-2 uppercase tracking-tight">
+            <h3 className="text-base font-bold text-heading flex items-center gap-2 border-b border-slate-800 pb-2 uppercase tracking-tight">
               <i className="fa-solid fa-cubes text-emerald-400"></i>
               <span>Interactive Math & Student Tools</span>
             </h3>
@@ -166,7 +166,7 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
                   <div className="flex items-center gap-2.5">
                     <i className={`${res.icon || 'fa-solid fa-link'} text-emerald-400 text-sm`}></i>
                     <div>
-                      <div className="font-semibold text-white group-hover:text-emerald-300 transition">
+                      <div className="font-semibold text-heading group-hover:text-emerald-300 transition">
                         {res.title}
                       </div>
                       <div className="text-[11px] text-slate-400 font-sans">{res.description}</div>

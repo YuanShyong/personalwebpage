@@ -74,16 +74,19 @@ const researchConfig = {
       status: "published",
       pdf: "rigidity non vertical graphical translator PAMS 2023.pdf",
       doi: "10.1090/proc/16546",
-      arxiv: "",
+      arxiv: "2210.03707",
       abstract: "We establish rigidity theorems for graphical translators of mean curvature flow moving along non-graphical directions, showing that under suitable growth or asymptotic conditions, such translators must be hyperplanes or cylinders.",
       tags: ["Mean Curvature Flow", "Translating Solitons", "Rigidity"],
       bibtex: `@article{Ooi2023Rigidity,
   title={Rigidity results for mean curvature flow graphical translators moving in non-graphical direction},
-  author={Ooi, Yuan Shyong and Ma, John Man Shun and Pyo, Juncheol},
+  author={Ma, John Man Shun and Ooi, Yuan Shyong and Pyo, Juncheol},
   journal={Proceedings of the American Mathematical Society},
   volume={151},
   number={12},
   pages={5391--5402},
+  doi={10.1090/proc/16546},
+  archivePrefix={arXiv},
+  eprint={2210.03707},
   year={2023}
 }`
     },
@@ -106,6 +109,7 @@ const researchConfig = {
   volume={32},
   number={5},
   pages={164},
+  doi={10.1007/s12220-022-00904-4},
   year={2022},
   publisher={Springer}
 }`
@@ -114,7 +118,7 @@ const researchConfig = {
       id: "pub-2019-uniqueness",
       title: "Uniqueness of Minimal Graph in General Codimension",
       authors: "with Yng-Ing Lee and Mao-Pei Tsui",
-      journal: "Journal of Geometric Analysis 29, 1211–1233",
+      journal: "Journal of Geometric Analysis 29, 121–133",
       year: "2019",
       status: "published",
       pdf: "uniqueness JGA 2019.pdf",
@@ -127,12 +131,13 @@ const researchConfig = {
   author={Lee, Yng-Ing and Ooi, Yuan Shyong and Tsui, Mao-Pei},
   journal={Journal of Geometric Analysis},
   volume={29},
-  pages={1211--1233},
+  pages={121--133},
+  doi={10.1007/s12220-018-9982-9},
   year={2019}
 }`
     },
-     {
-      id: "pub-preprint-lambda",
+    {
+      id: "pub-preprint-periodic",
       title: "Asymptotic Geometry and Rigidity of Periodic Translating Solitons",
       authors: "with Jui-En Chang",
       journal: "Submitted / Preprint",
@@ -140,13 +145,15 @@ const researchConfig = {
       status: "submitted",
       pdf: "",
       doi: "",
-      arxiv: "arXiv:2612.10807",
+      arxiv: "2612.10807",
       abstract: "Investigates asymptotic behaviour and rigidity of periodic translating soliton.",
       tags: ["Translating Soliton", "Periodic", "Rigidity"],
       bibtex: `@article{ChangOoi2026,
   title={Asymptotic Geometry and Rigidity of Periodic Translating Solitons},
-  author={Chang, Jui-En and Ooi, Yuan Shyong},
+  author={Ooi, Yuan Shyong and Chang, Jui-En},
   journal={Preprint},
+  archivePrefix={arXiv},
+  eprint={2612.10807},
   year={2026}
 }`
     },
@@ -173,6 +180,7 @@ const researchConfig = {
 
   // Collaborators
   collaborators: [
+    { name: "Jui-En Chang", institution: "National Chung Cheng University", url: "https://math.ccu.edu.tw/p/405-1069-18682,c2025.php?Lang=en" },
     { name: "Yng-Ing Lee (李瑩英)", institution: "National Taiwan University", url: "https://www.math.ntu.edu.tw/entity_people/entity_people/21459" },
     { name: "Juncheol Pyo", institution: "Pusan National University", url: "https://scholar.google.com/citations?user=RrX0fsEAAAAJ&hl=ko" },
     { name: "John Ma Man Shun（馬文信）", institution: "The University of Hong Kong", url: "https://sites.google.com/view/john-man-shun-ma/home" },

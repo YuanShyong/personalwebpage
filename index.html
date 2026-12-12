@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yuan Shyong Ooi | Differential Geometry & Geometric Analysis</title>
+    <script>
+      // Apply a saved preference before the first paint.
+      try {
+        if (localStorage.getItem('site-theme') === 'day') {
+          document.documentElement.dataset.theme = 'day';
+        }
+      } catch {
+        // Storage may be unavailable in a private browsing session.
+      }
+    </script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

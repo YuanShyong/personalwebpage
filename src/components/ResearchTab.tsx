@@ -25,7 +25,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
             <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
               01
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
               Research Statement
             </h2>
           </div>
@@ -42,7 +42,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
           <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
             02
           </div>
-          <h3 className="text-xl font-bold uppercase tracking-tight text-white">
+          <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
             Research Themes & Problem Areas
           </h3>
         </div>
@@ -58,7 +58,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
                   <i className={`${cat.icon || 'fa-solid fa-shapes'} text-lg`}></i>
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-white uppercase tracking-tight font-mono">{cat.title}</h4>
+                  <h4 className="font-bold text-base text-heading uppercase tracking-tight font-mono">{cat.title}</h4>
                   {cat.description && (
                     <p className="text-xs text-slate-400">{cat.description}</p>
                   )}
@@ -88,7 +88,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
               <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
                 03
               </div>
-              <h3 className="text-xl font-bold uppercase tracking-tight text-white">
+              <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
                 Academic Talks & Presentations
               </h3>
             </div>
@@ -102,7 +102,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
                   className={`px-3 py-1 rounded text-xs uppercase font-bold transition cursor-pointer ${
                     talkFilter === filter
                       ? 'bg-emerald-400 text-slate-950 shadow'
-                      : 'text-slate-400 hover:text-white'
+                      : 'text-slate-400 hover:text-heading'
                   }`}
                 >
                   {filter}
@@ -131,7 +131,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
                   </div>
 
                   {talk.title && (
-                    <h4 className="text-base font-bold text-white font-mono">
+                    <h4 className="text-base font-bold text-heading font-mono">
                       <FormattedMathText text={talk.title} />
                     </h4>
                   )}
@@ -164,7 +164,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
       {/* Collaborators */}
       {data.collaborators && data.collaborators.length > 0 && (
         <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-          <h3 className="text-lg font-bold text-white uppercase tracking-tight font-mono flex items-center gap-2 border-b border-slate-800 pb-3">
+          <h3 className="text-lg font-bold text-heading uppercase tracking-tight font-mono flex items-center gap-2 border-b border-slate-800 pb-3">
             <i className="fa-solid fa-users text-emerald-400"></i>
             <span>Co-Authors & Collaborators</span>
           </h3>
@@ -175,12 +175,12 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
                 href={c.url || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-emerald-400 text-slate-200 hover:text-slate-950 border border-slate-800 transition shadow-sm font-semibold uppercase"
+                className="group inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-emerald-400 text-slate-200 hover:text-slate-950 border border-slate-800 transition shadow-sm font-semibold uppercase"
               >
-                <i className="fa-solid fa-user-graduate text-emerald-400"></i>
+                <i className="fa-solid fa-user-graduate text-emerald-400 group-hover:text-slate-950"></i>
                 <span>{c.name}</span>
                 {c.institution && (
-                  <span className="text-[10px] text-slate-400 font-normal">({c.institution})</span>
+                  <span className="text-[10px] text-slate-400 group-hover:text-slate-950 font-normal">({c.institution})</span>
                 )}
               </a>
             ))}

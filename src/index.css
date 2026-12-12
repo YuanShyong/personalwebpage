@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+@theme {
+  --color-page: #020618;
+  --color-heading: #fff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* The same palette drives the page, cards, navigation and interactive panels. */
+:root[data-theme="day"] {
+  color-scheme: light;
+  --color-page: #edf4f6;
+  --color-heading: #101f32;
+  --color-slate-100: #15273d;
+  --color-slate-200: #20344a;
+  --color-slate-300: #31475d;
+  --color-slate-400: #41576b;
+  --color-slate-500: #506478;
+  --color-slate-700: #c5d3dc;
+  --color-slate-800: #dae5eb;
+  --color-slate-900: #f3f7fa;
+  --color-slate-950: #fff;
+  --color-emerald-200: #064e43;
+  --color-emerald-300: #005b49;
+  --color-emerald-400: #006b56;
+  --color-emerald-500: #008469;
+  --color-blue-300: #153f82;
+  --color-blue-400: #1f5091;
+  --color-blue-500: #2753a5;
+  --color-blue-600: #153e85;
+  --color-amber-400: #874800;
+  --color-red-400: #a22525;
+}
+
+:root[data-theme="day"] .shadow-xl {
+  box-shadow: 0 6px 24px rgb(26 60 80 / 7%);
+}
+
+:root[data-theme="day"] .shadow-2xl {
+  box-shadow: 0 10px 32px rgb(26 60 80 / 9%);
+}
+
+:root[data-theme="day"] canvas {
+  opacity: 0.55;
+}

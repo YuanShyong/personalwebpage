@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { ProfileConfig } from '../types';
 
 interface HeaderNavProps {
@@ -16,6 +17,19 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onOpenConfigInspector,
   onTriggerExplosion,
 }) => {
+  const [isDay, setIsDay] = useState(() => document.documentElement.dataset.theme === 'day');
+  const nextTheme = isDay ? 'night' : 'day';
+
+  const switchTheme = () => {
+    document.documentElement.dataset.theme = nextTheme;
+    setIsDay(!isDay);
+    try {
+      localStorage.setItem('site-theme', nextTheme);
+    } catch {
+      // The toggle still works for this visit when storage is blocked.
+    }
+  };
+
   const navItems = [
     { id: 'home', label: 'Home', icon: 'fa-house' },
     { id: 'research', label: 'Research', icon: 'fa-shapes' },
@@ -27,9 +41,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-emerald-500/30 shadow-xl">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         {/* Brand / Name Header */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center">
           <button
             onClick={() => setActiveTab('home')}
             className="text-left group cursor-pointer"
@@ -47,7 +61,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </div>
 
         {/* Desktop Nav Items */}
-        <nav className="hidden md:flex items-center gap-1.5 font-mono">
+        <nav className="hidden md:flex order-last w-full justify-center items-center gap-1.5 font-mono">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -68,7 +82,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </nav>
 
         {/* Right Tools & Active Node Simulation Status */}
-        <div className="flex items-center gap-3">
+        <div className="flex w-full sm:w-auto items-center justify-between gap-3">
           <div className="text-right flex flex-col items-end">
             <button
               onClick={onTriggerExplosion}
@@ -81,6 +95,17 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
               CLICK ANYWHERE TO EXPLODE
             </p>
           </div>
+          <button
+            type="button"
+            onClick={switchTheme}
+            onMouseDown={(event) => event.stopPropagation()}
+            aria-label={`Switch to ${nextTheme} mode`}
+            title={`Switch to ${nextTheme} mode`}
+            className="flex min-h-10 w-22 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold text-slate-100 hover:border-emerald-400 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 cursor-pointer"
+          >
+            {isDay ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
+            {isDay ? 'Night' : 'Day'}
+          </button>
         </div>
       </div>
 

@@ -42,7 +42,7 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) 
         <div className="flex-1 text-center md:text-left space-y-3">
           <div>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3">
-              <h1 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tighter leading-none">
+              <h1 className="text-3xl sm:text-5xl font-black text-heading uppercase tracking-tighter leading-none">
                 {profile.name}
               </h1>
               <span className="text-lg sm:text-xl font-mono text-slate-400">

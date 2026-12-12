@@ -77,7 +77,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white font-mono">
+          <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-heading font-mono">
             {course.name}
           </h1>
 
@@ -126,7 +126,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
       {/* Course Announcements */}
       {course.announcements && course.announcements.length > 0 && (
         <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-          <h2 className="text-lg font-bold uppercase font-mono text-white tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
+          <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
             <i className="fa-solid fa-bullhorn text-emerald-400"></i>
             <span>Course Announcements</span>
           </h2>
@@ -151,7 +151,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
           {/* Syllabus Topics */}
           {course.syllabus && course.syllabus.length > 0 && (
             <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-              <h2 className="text-lg font-bold uppercase font-mono text-white tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
+              <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
                 <i className="fa-solid fa-list-check text-emerald-400"></i>
                 <span>Weekly Schedule & Syllabus Topics</span>
               </h2>
@@ -174,7 +174,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
           {/* Textbook & References */}
           {course.textbook && (
             <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-3">
-              <h2 className="text-lg font-bold uppercase font-mono text-white tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
+              <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
                 <i className="fa-solid fa-book-open text-emerald-400"></i>
                 <span>Textbook & Required Readings</span>
               </h2>
@@ -189,7 +189,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
         <div className="space-y-8">
           {/* Materials & Downloads */}
           <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-            <h2 className="text-lg font-bold uppercase font-mono text-white tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
+            <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
               <i className="fa-solid fa-file-arrow-down text-emerald-400"></i>
               <span>Course Downloads</span>
             </h2>
@@ -220,7 +220,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
           {/* Grading Policy */}
           {course.gradingPolicy && (
             <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-3">
-              <h2 className="text-lg font-bold uppercase font-mono text-white tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
+              <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
                 <i className="fa-solid fa-chart-pie text-emerald-400"></i>
                 <span>Grading Scheme</span>
               </h2>

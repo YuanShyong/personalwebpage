@@ -34,7 +34,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
                   </span>
                 )}
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-white font-mono">
+              <h3 className="text-base sm:text-lg font-bold text-heading font-mono">
                 {ann.title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
@@ -63,7 +63,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
             <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
               01
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
               Biography & Profile
             </h2>
           </div>
@@ -93,7 +93,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
               Active Node Simulation
             </div>
           </div>
-          <h3 className="text-xl font-bold uppercase tracking-tight text-white mt-2">
+          <h3 className="text-xl font-bold uppercase tracking-tight text-heading mt-2">
             Topological Node Chaos & Physics
           </h3>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed">
@@ -120,7 +120,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
                 <div className="w-7 h-7 rounded-full border border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400">
                   R
                 </div>
-                <h3 className="font-bold text-lg uppercase tracking-tight text-white">Research Focus</h3>
+                <h3 className="font-bold text-lg uppercase tracking-tight text-heading">Research Focus</h3>
               </div>
               <button
                 onClick={() => onNavigateTab('research')}
@@ -151,7 +151,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
                 <div className="w-7 h-7 rounded-full border border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400">
                   T
                 </div>
-                <h3 className="font-bold text-lg uppercase tracking-tight text-white">Teaching</h3>
+                <h3 className="font-bold text-lg uppercase tracking-tight text-heading">Teaching</h3>
               </div>
               <button
                 onClick={() => onNavigateTab('teaching')}

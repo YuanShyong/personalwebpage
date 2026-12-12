@@ -469,7 +469,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
               </div>
               <button
                 onClick={() => setIsPanelOpen(false)}
-                className="text-slate-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-slate-800 transition"
+                className="text-slate-400 hover:text-heading px-1.5 py-0.5 rounded hover:bg-slate-800 transition"
               >
                 ✕
               </button>

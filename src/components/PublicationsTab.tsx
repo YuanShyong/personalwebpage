@@ -48,7 +48,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
               01
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
                 Publications & Preprints
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-1 font-sans">
@@ -72,7 +72,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-slate-400 hover:text-white text-xs"
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-heading text-xs"
               >
                 ✕
               </button>
@@ -121,7 +121,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
               className="bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-6 shadow-xl backdrop-blur-md space-y-3 transition group"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                <h3 className="font-bold text-base sm:text-lg text-white group-hover:text-blue-300 transition">
+                <h3 className="font-bold text-base sm:text-lg text-heading group-hover:text-blue-300 transition">
                   <FormattedMathText text={pub.title} />
                 </h3>
                 <span className="self-start sm:self-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">
@@ -183,7 +183,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
 
                   {pub.arxiv && (
                     <a
-                      href={`https://arxiv.org/abs/${pub.arxiv}`}
+                      href={`https://arxiv.org/abs/${pub.arxiv.trim().replace(/^arxiv:\s*/i, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium transition"

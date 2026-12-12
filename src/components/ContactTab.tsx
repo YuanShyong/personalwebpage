@@ -13,7 +13,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
           <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
             01
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
             Contact & Location Details
           </h2>
         </div>
@@ -24,7 +24,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
               <div className="text-xs text-emerald-400 font-mono font-bold uppercase tracking-wider">
                 Affiliation & Department
               </div>
-              <div className="font-bold text-white text-base">
+              <div className="font-bold text-heading text-base">
                 {contact.affiliation}
               </div>
             </div>
@@ -36,7 +36,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
               <div>
                 <a
                   href={`mailto:${contact.primaryEmail}`}
-                  className="font-bold text-emerald-300 hover:text-white underline text-base font-mono"
+                  className="font-bold text-emerald-300 hover:text-heading underline text-base font-mono"
                 >
                   {contact.primaryEmail}
                 </a>
@@ -50,7 +50,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
               <div>
                 <a
                   href={`mailto:${contact.permanentEmail}`}
-                  className="font-bold text-emerald-300 hover:text-white underline text-base font-mono"
+                  className="font-bold text-emerald-300 hover:text-heading underline text-base font-mono"
                 >
                   {contact.permanentEmail}
                 </a>
@@ -77,7 +77,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
             </div>
 
             <div className="p-4 rounded-xl bg-slate-900 border-l-2 border-l-emerald-400 border border-slate-800 text-slate-200 text-xs leading-relaxed space-y-2">
-              <div className="font-bold text-sm text-white font-mono uppercase flex items-center gap-1.5">
+              <div className="font-bold text-sm text-heading font-mono uppercase flex items-center gap-1.5">
                 <i className="fa-solid fa-circle-info text-emerald-400"></i>
                 <span>Prospective Students & Research Inquiries</span>
               </div>

@@ -13,7 +13,7 @@ export const MiscTab: React.FC<MiscTabProps> = ({ miscLinks }) => {
           <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
             01
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
             Curriculum Vitae & External Links
           </h2>
         </div>
@@ -36,7 +36,7 @@ export const MiscTab: React.FC<MiscTabProps> = ({ miscLinks }) => {
                   <i className={`${item.icon || (item.isPdf ? 'fa-solid fa-file-pdf' : 'fa-solid fa-arrow-up-right-from-square')} text-lg`}></i>
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-white uppercase tracking-tight font-mono group-hover:text-emerald-300 transition">
+                  <div className="font-bold text-sm text-heading uppercase tracking-tight font-mono group-hover:text-emerald-300 transition">
                     {item.name}
                   </div>
                   {item.category && (
