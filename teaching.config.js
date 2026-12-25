@@ -141,13 +141,6 @@ const teachingConfig = {
           prerequisites: "線性代數、微積分、高等微積分（二）",
           textbook: "Manfredo P. do Carmo 的 Differential Geometry of Curves and Surfaces 2/e, 2016",
           gradingPolicy: "作業 (30%), 期中考(30%), 期末上台報告(30%), 出席率（10%）",
-          announcements: [
-            {
-              date: "Sept 10, 2026",
-              title: "Welcome to Differential Geometry!",
-              content: "陸續更新教材."
-            }
-          ],
           syllabus: [
             { week: "Week 1", topic: "Parametrized Curves", description: "Regular curves, reparametrization, and arc length." },
             { week: "Week 2", topic: "Curvature of Plane Curves", description: "Unit tangent, signed curvature, and examples." },
@@ -188,13 +181,6 @@ const teachingConfig = {
           prerequisites: "微積分",
           textbook: "William R. Wade, An Introduction to Analysis, 4th Edition, 2022",
           gradingPolicy: "作業 (30%), 期中考 (35%), 期末考 (35%)",
-          announcements: [
-            {
-              date: "Sept 12, 2026",
-              title: "Homework 1 Released",
-              content: "Problem set 1 on metric space topology is now posted under Materials."
-            }
-          ],
           syllabus: [
             { week: "Week 1", topic: "Real Number System", description: "Order properties, absolute value, and proof techniques." },
             { week: "Week 2", topic: "Completeness of the Real Numbers", description: "Upper and lower bounds, supremum, and infimum." },
@@ -234,13 +220,6 @@ const teachingConfig = {
           prerequisites: "微積分",
           textbook: " Robert V. Hogg, Elliot A. Tanis, Dale L. Zimmerman 的 Probability and Statistical Inference (GE)(10版)",
           gradingPolicy: "作業 (30%), 期中考 (35%), 期末考 (35%)",
-          announcements: [
-            {
-              date: "Sept 12, 2026",
-              title: "Homework 1 Released",
-              content: "Problem set 1 on metric space topology is now posted under Materials."
-            }
-          ],
           syllabus: [
             { week: "Week 1", topic: "Probability Models", description: "Sample spaces, events, and probability axioms." },
             { week: "Week 2", topic: "Counting Techniques", description: "Permutations, combinations, and finite probability models." },
