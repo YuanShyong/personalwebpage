@@ -213,7 +213,7 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-400 font-mono">Lecture notes and assignments will be uploaded here during the semester.</p>
+              <p className="text-xs text-slate-400 font-mono">{course.materialsNote ?? 'Lecture notes and assignments will be uploaded here during the semester.'}</p>
             )}
           </section>
 

@@ -114,6 +114,7 @@ export interface Course {
   announcements?: CourseAnnouncement[];
   syllabus?: CourseSyllabusTopic[];
   materials?: CourseMaterial[];
+  materialsNote?: string;
 }
 
 export interface TeachingExperience {
