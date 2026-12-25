@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export type PhysicsMode = 'constellation' | 'attract' | 'repel' | 'orbit' | 'curvatureFlow' | 'fireworks';
+export type PhysicsMode = 'constellation' | 'attract' | 'repel' | 'orbit' | 'curvatureFlow';
 export type ColorTheme = 'academic' | 'cyberpunk' | 'sunset' | 'emerald';
 
 interface PhysicsBackgroundProps {
@@ -26,7 +26,8 @@ interface NodeParticle {
   rotation?: number;
   vRot?: number;
   isMathSymbol?: boolean;
-  mass: number;
+  offsetX?: number;
+  offsetY?: number;
 }
 
 interface Shockwave {
@@ -57,17 +58,16 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const nodesRef = useRef<NodeParticle[]>([]);
   const shockwavesRef = useRef<Shockwave[]>([]);
-  const mouseRef = useRef<{ x: number; y: number; isDown: boolean; active: boolean }>({
+  const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
     x: -1000,
     y: -1000,
-    isDown: false,
     active: false,
   });
 
   const [currentMode, setCurrentMode] = useState<PhysicsMode>(mode);
   const [currentTheme, setCurrentTheme] = useState<ColorTheme>(colorTheme);
   const [gravity, setGravity] = useState<number>(0);
-  const [nodeCount, setNodeCount] = useState<number>(65);
+  const nodeCount = 64;
   const [showConnections, setShowConnections] = useState<boolean>(true);
   const [explosionCounter, setExplosionCounter] = useState<number>(0);
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(false);
@@ -103,7 +103,6 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         isMathSymbol: isSymbol,
         rotation: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.04,
-        mass: Math.random() * 1.5 + 0.8,
       });
     }
     nodesRef.current = newNodes;
@@ -136,7 +135,6 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         isMathSymbol: isSymbol,
         rotation: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.1,
-        mass: 1,
       });
     }
 
@@ -177,51 +175,55 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
     window.addEventListener('resize', handleResize);
     initNodes(width, height, nodeCount);
+    shockwavesRef.current = [];
+    mouseRef.current.active = false;
 
-    // Global Pointer Listeners for interactive click explosions
-    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
-      let px = 0;
-      let py = 0;
-      if ('touches' in e) {
-        if (e.touches.length > 0) {
-          px = e.touches[0].clientX;
-          py = e.touches[0].clientY;
-        }
-      } else {
-        px = (e as MouseEvent).clientX;
-        py = (e as MouseEvent).clientY;
-      }
-
-      // Check if clicking inside physics control panel UI to avoid accidental explosion trigger
-      const panelEl = document.getElementById('physics-toybox-panel');
-      if (panelEl && panelEl.contains(e.target as Node)) {
-        return;
-      }
-
-      triggerExplosionAt(px, py, 28);
+    const trackPointer = (event: PointerEvent) => {
+      if (!event.isPrimary || (event.target as Element)?.closest?.('#physics-toybox-panel')) return;
+      mouseRef.current = { x: event.clientX, y: event.clientY, active: true };
     };
 
-    const handlePointerMove = (e: MouseEvent) => {
-      mouseRef.current.x = e.clientX;
-      mouseRef.current.y = e.clientY;
-      mouseRef.current.active = true;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!event.isPrimary || (event.target as Element)?.closest?.('#physics-toybox-panel')) return;
+      trackPointer(event);
+      triggerExplosionAt(event.clientX, event.clientY, 28);
     };
 
     const handleMouseLeave = () => {
       mouseRef.current.active = false;
     };
 
-    window.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('mousemove', handlePointerMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('pointermove', trackPointer);
+    document.documentElement.addEventListener('pointerleave', handleMouseLeave);
 
-    // Main Render Loop
+    const drawLink = (first: NodeParticle, second: NodeParticle, strength: number) => {
+      ctx.save();
+      ctx.strokeStyle = first.color;
+      ctx.lineWidth = 1.4;
+      ctx.globalAlpha = strength * Math.min(first.alpha, second.alpha);
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      ctx.lineTo(second.x, second.y);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const start = performance.now();
+    const fullTurn = 2 * Math.PI;
+    let centerX = width < 768 ? width / 2 : width * 0.14;
+    let centerY = height * (width < 768 ? 0.22 : 0.32);
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
       const nodes = nodesRef.current;
       const mouse = mouseRef.current;
-      const linkDistSq = 140 * 140;
+      const seconds = (performance.now() - start) / 1000;
+      const extent = Math.min(width, height) * 0.42;
+      const targetX = mouse.active ? mouse.x : width < 768 ? width / 2 : width * 0.14;
+      const targetY = mouse.active ? mouse.y : height * (width < 768 ? 0.22 : 0.32);
+      centerX += (targetX - centerX) * 0.12;
+      centerY += (targetY - centerY) * 0.12;
 
       // 1. Update & Draw Shockwaves
       for (let i = shockwavesRef.current.length - 1; i >= 0; i--) {
@@ -257,79 +259,79 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         }
       }
 
-      // 2. Draw Connected Edge Lines (Geometric Constellation Grid)
-      if (showConnections) {
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const n1 = nodes[i];
-            const n2 = nodes[j];
-            const dx = n2.x - n1.x;
-            const dy = n2.y - n1.y;
-            const distSq = dx * dx + dy * dy;
-
-            if (distSq < linkDistSq) {
-              const alpha = (1 - Math.sqrt(distSq) / 140) * 0.25 * Math.min(n1.alpha, n2.alpha);
-              ctx.beginPath();
-              ctx.moveTo(n1.x, n1.y);
-              ctx.lineTo(n2.x, n2.y);
-              ctx.strokeStyle = n1.color;
-              ctx.globalAlpha = alpha;
-              ctx.lineWidth = 1;
-              ctx.stroke();
+      if (showConnections && currentMode === 'constellation') {
+        for (let i = 0; i < nodeCount; i++) {
+          const first = nodes[i];
+          for (let j = i + 1; j < nodeCount; j++) {
+            const second = nodes[j];
+            const distance = Math.hypot(second.x - first.x, second.y - first.y);
+            if (distance < 140) {
+              drawLink(first, second, (1 - distance / 140) * 0.35);
             }
           }
         }
       }
 
-      // 3. Update Node Physics Positions & Forces
+      // Group adjacent nodes into arms, rays or closed curves.
+      const groupSize = currentMode === 'repel' ? 4 : 16;
+      const closed = currentMode === 'orbit' || currentMode === 'curvatureFlow';
+      const palette = THEME_COLORS[currentTheme];
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
+        const guided = currentMode !== 'constellation' && n.life === undefined;
+        if (guided) {
+          const group = Math.floor(i / groupSize);
+          const fraction = (i % groupSize) / groupSize;
+          const phase = group * groupSize / nodeCount;
+          let angle = fullTurn * fraction;
+          let radius = extent;
+          let tilt = 0;
+          let aspect = 1;
+          let opacity = 1;
 
-        // Apply Mouse Force based on current physics mode
-        if (mouse.active) {
-          const mdx = mouse.x - n.x;
-          const mdy = mouse.y - n.y;
-          const mDistSq = mdx * mdx + mdy * mdy;
-          const mDist = Math.sqrt(mDistSq);
-
-          if (mDist < 250 && mDist > 1) {
-            const normX = mdx / mDist;
-            const normY = mdy / mDist;
-
-            if (currentMode === 'attract') {
-              const force = (250 - mDist) * 0.003;
-              n.vx += normX * force;
-              n.vy += normY * force;
-            } else if (currentMode === 'repel') {
-              const force = (250 - mDist) * 0.005;
-              n.vx -= normX * force;
-              n.vy -= normY * force;
-            } else if (currentMode === 'orbit') {
-              const force = (250 - mDist) * 0.002;
-              // Tangential orbit force
-              n.vx += -normY * force + normX * 0.001;
-              n.vy += normX * force + normY * 0.001;
-            } else if (currentMode === 'curvatureFlow') {
-              // Pull toward cursor weighted by mean curvature simulation
-              const force = Math.sin(mDist * 0.05) * 0.3;
-              n.vx += normX * force;
-              n.vy += normY * force;
-            }
+          if (currentMode === 'attract') {
+            const inward = (fraction + seconds / 4) % 1;
+            radius *= 1 - inward;
+            angle = fullTurn * (phase + inward * 0.52) + seconds * 0.35;
+            opacity = Math.sin(Math.PI * inward);
+          } else if (currentMode === 'repel') {
+            const outward = (fraction + seconds / 2.4) % 1;
+            radius *= 0.14 + outward;
+            angle = fullTurn * phase;
+            opacity = 1 - outward;
+          } else if (currentMode === 'orbit') {
+            angle += seconds * (0.7 + phase);
+            tilt = Math.PI * phase;
+            aspect = 0.32;
+            radius *= 0.85;
+          } else {
+            // A circle under curve shortening satisfies r²(t) = r²(0) - 2t.
+            const age = (seconds / 6 + phase) % 1;
+            radius *= Math.sqrt(1 - age);
+            opacity = Math.min(1, age * 12, (1 - age) * 20);
           }
-        }
 
-        // Apply Gravity if set
-        if (gravity !== 0) {
+          const x = radius * Math.cos(angle);
+          const y = radius * aspect * Math.sin(angle);
+          // Return to the moving path after a burst, with gravity pulling downward.
+          const offsetX = n.offsetX ?? 0;
+          const offsetY = n.offsetY ?? 0;
+          n.vx = (n.vx - 0.025 * offsetX) * 0.87;
+          n.vy = (n.vy - 0.025 * offsetY + gravity * 0.6) * 0.87;
+          n.offsetX = offsetX + n.vx;
+          n.offsetY = offsetY + n.vy;
+          n.x = centerX + x * Math.cos(tilt) - y * Math.sin(tilt) + n.offsetX;
+          n.y = centerY + x * Math.sin(tilt) + y * Math.cos(tilt) + n.offsetY;
+          n.color = palette[group % palette.length];
+          n.alpha = opacity * 0.9;
+        } else {
           n.vy += gravity * 0.1;
+          const damping = n.life === undefined && gravity === 0 && Math.hypot(n.vx, n.vy) < 0.85 ? 1 : 0.985;
+          n.vx *= damping;
+          n.vy *= damping;
+          n.x += n.vx;
+          n.y += n.vy;
         }
-
-        // Friction & Velocity Damping
-        n.vx *= 0.985;
-        n.vy *= 0.985;
-
-        // Position update
-        n.x += n.vx;
-        n.y += n.vy;
 
         if (n.vRot && n.rotation !== undefined) {
           n.rotation += n.vRot;
@@ -355,22 +357,15 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
           }
         }
 
-        // Screen Boundary Bounce with elasticity
-        const bounce = 0.8;
-        if (n.x < 0) {
-          n.x = 0;
-          n.vx *= -bounce;
-        } else if (n.x > width) {
-          n.x = width;
-          n.vx *= -bounce;
-        }
-
-        if (n.y < 0) {
-          n.y = 0;
-          n.vy *= -bounce;
-        } else if (n.y > height) {
-          n.y = height;
-          n.vy *= -bounce;
+        if (!guided) {
+          if (n.x < 0 || n.x > width) {
+            n.x = Math.max(0, Math.min(width, n.x));
+            n.vx *= -0.8;
+          }
+          if (n.y < 0 || n.y > height) {
+            n.y = Math.max(0, Math.min(height, n.y));
+            n.vy *= -0.8;
+          }
         }
 
         // 4. Render Node Particle / Math Symbol
@@ -401,6 +396,17 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         ctx.restore();
       }
 
+      if (showConnections && currentMode !== 'constellation') {
+        for (let i = 0; i < nodeCount; i++) {
+          const last = (i + 1) % groupSize === 0;
+          const next = nodes[last ? i + 1 - groupSize : i + 1];
+          const node = nodes[i];
+          // Skip the gap where a particle restarts at the other end of its path.
+          if (closed || Math.hypot(next.x - node.x, next.y - node.y) < extent * 0.32) {
+            drawLink(node, next, 0.56);
+          }
+        }
+      }
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -409,9 +415,9 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('mousedown', handlePointerDown);
-      window.removeEventListener('mousemove', handlePointerMove);
-      window.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointermove', trackPointer);
+      document.documentElement.removeEventListener('pointerleave', handleMouseLeave);
     };
   }, [currentMode, currentTheme, gravity, nodeCount, showConnections]);
 
@@ -461,7 +467,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
             )}
           </button>
         ) : (
-          <div className="bg-slate-950/95 text-slate-200 border border-emerald-500/40 rounded-2xl p-4 shadow-2xl backdrop-blur-xl w-72 sm:w-80 text-xs sm:text-sm space-y-3.5 animate-in fade-in slide-in-from-bottom-4">
+          <div className="bg-slate-950/95 text-slate-200 border border-emerald-500/40 rounded-2xl p-4 shadow-2xl backdrop-blur-xl w-72 sm:w-80 max-h-[calc(100dvh-2rem)] overflow-y-auto text-xs sm:text-sm space-y-3.5 animate-in fade-in slide-in-from-bottom-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
               <div className="flex items-center gap-2 font-mono font-bold text-emerald-400 uppercase">
                 <i className="fa-solid fa-atom text-emerald-400"></i>
@@ -476,7 +482,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
             </div>
 
             <p className="text-[11px] text-slate-400 leading-relaxed">
-              💡 <strong>Click anywhere on the webpage</strong> to explode geometric nodes & math formulas!
+              Move or tap outside this panel to guide the pattern. Click for a burst.
             </p>
 
             {/* Quick Actions */}
@@ -506,18 +512,19 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
             {/* Mouse Force Modes */}
             <div>
               <label className="block text-[11px] font-medium text-slate-300 mb-1">
-                Mouse Force Mode:
+                Motion Pattern
               </label>
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                 {[
-                  { id: 'constellation', label: '🕸️ Constellation', desc: 'Floating mesh' },
-                  { id: 'attract', label: '🧲 Attract Gravity', desc: 'Pull to cursor' },
-                  { id: 'repel', label: '💥 Repel Force', desc: 'Push from cursor' },
-                  { id: 'orbit', label: '🪐 Planetary Orbit', desc: 'Swirl around' },
-                  { id: 'curvatureFlow', label: '🌊 Mean Curvature', desc: 'Geometric flow' },
+                  { id: 'constellation', label: '🕸️ Constellation' },
+                  { id: 'attract', label: '🧲 Inward Spiral' },
+                  { id: 'repel', label: '💥 Radial Repulsion' },
+                  { id: 'orbit', label: '🪐 Planetary Orbit' },
+                  { id: 'curvatureFlow', label: '🌊 Curve Shortening' },
                 ].map((item) => (
                   <button
                     key={item.id}
+                    aria-pressed={currentMode === item.id}
                     onClick={() => setCurrentMode(item.id as PhysicsMode)}
                     className={`px-2 py-1.5 rounded-md text-left transition cursor-pointer ${
                       currentMode === item.id
