@@ -11,35 +11,24 @@ const researchConfig = {
   researchCategories: [
     {
       id: "minimal-submanifolds",
-      title: "1. Minimal Submanifolds",
+      title: "Minimal Submanifolds",
       icon: "fa-solid fa-shapes",
-      description: "Investigation of higher codimension minimal submanifolds, Bernstein-type rigidity, and boundary value problems.",
+      description: "I study the existence, uniqueness, and rigidity of minimal submanifolds, with particular attention to higher codimension and free-boundary problems.",
       items: [
-        "Higher codimension minimal submanifold problems and singularity analysis.",
-        "Classical minimal hypersurface Bernstein-type rigidity problems.",
-        "Graphical minimal submanifolds problems (minimal surface systems).",
-        "Dirichlet problems for minimal surface systems, including existence, regularity, stability, and uniqueness issues."
+        "Uniqueness for the Dirichlet problem for the minimal surface system in arbitrary codimension.",
+        "Existence of nonconical minimal submanifolds with isolated singularities in higher codimension.",
+        "Bernstein-type rigidity for stable exterior free-boundary minimal hypersurfaces."
       ]
     },
     {
       id: "geometric-flow",
-      title: "2. Geometric Flow & Solitons",
+      title: "Mean Curvature Flow",
       icon: "fa-solid fa-water",
-      description: "Analysis of Mean Curvature Flow (MCF) singularities, self-similar solutions, and stability in weighted Riemannian manifolds.",
+      description: "I study translating solitons of mean curvature flow and related hypersurfaces, focusing on rigidity, asymptotic geometry, and stability.",
       items: [
-        "Self-similar solutions of Mean Curvature Flow (MCF).",
-        "Rigidity and classification of Mean Curvature Flow soliton solutions.",
-        "Stability properties and rigidity results for λ-translating hypersurfaces."
-      ]
-    },
-    {
-      id: "geometric-pdes",
-      title: "3. Geometric Partial Differential Equations",
-      icon: "fa-solid fa-square-root-variable",
-      description: "Elliptic and parabolic non-linear PDEs arising from Riemannian geometry and submanifolds.",
-      items: [
-        "Non-linear elliptic systems arising in high-codimension geometry.",
-        "Uniqueness and asymptotic behavior of minimal graphs in arbitrary codimension."
+        "Rigidity of graphical translators whose translation direction is not parallel to the graphing direction.",
+        "Asymptotic geometry and rigidity of periodic translating solitons.",
+        "Stability and rigidity of λ-translating hypersurfaces."
       ]
     }
   ],
