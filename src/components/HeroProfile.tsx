@@ -61,9 +61,7 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) 
             </div>
             <div className="flex items-center justify-center md:justify-start gap-2">
               <i className="fa-solid fa-envelope text-emerald-400 w-4 text-center"></i>
-              <a href={`mailto:${profile.primaryEmail}`} className="text-emerald-300 hover:text-emerald-200 underline decoration-emerald-500/50 font-mono">
-                {profile.primaryEmail}
-              </a>
+              <span className="text-emerald-300 font-mono break-words">{profile.primaryEmail}</span>
             </div>
             <div className="flex items-center justify-center md:justify-start gap-2">
               <i className="fa-solid fa-location-dot text-emerald-400 w-4 text-center"></i>

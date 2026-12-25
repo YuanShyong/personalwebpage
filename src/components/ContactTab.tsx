@@ -34,12 +34,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
                 Primary Email
               </div>
               <div>
-                <a
-                  href={`mailto:${contact.primaryEmail}`}
-                  className="font-bold text-emerald-300 hover:text-heading underline text-base font-mono"
-                >
-                  {contact.primaryEmail}
-                </a>
+                <span className="font-bold text-emerald-300 text-base font-mono break-words">{contact.primaryEmail}</span>
               </div>
             </div>
 
@@ -48,12 +43,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact }) => {
                 Permanent Email
               </div>
               <div>
-                <a
-                  href={`mailto:${contact.permanentEmail}`}
-                  className="font-bold text-emerald-300 hover:text-heading underline text-base font-mono"
-                >
-                  {contact.permanentEmail}
-                </a>
+                <span className="font-bold text-emerald-300 text-base font-mono break-words">{contact.permanentEmail}</span>
               </div>
             </div>
           </div>

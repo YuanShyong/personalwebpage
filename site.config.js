@@ -11,8 +11,8 @@ const siteConfig = {
     department: "Department of Applied Mathematics",
     institution: "National University of Tainan (NUTN)",
     location: "Tainan, Taiwan",
-    primaryEmail: "yuanshyong@mail.nutn.edu.tw",
-    permanentEmail: "shyong224@gmail.com",
+    primaryEmail: "yuanshyong [at] mail.nutn.edu.tw",
+    permanentEmail: "shyong224 [at] gmail.com",
     avatarImage: "profile.jpg",
     cvLink: "cv.pdf",
     links: [
@@ -44,8 +44,8 @@ const siteConfig = {
 
   contact: {
     affiliation: "Department of Applied Mathematics, National University of Tainan (NUTN)",
-    primaryEmail: "yuanshyong@mail.nutn.edu.tw",
-    permanentEmail: "shyong224@gmail.com",
+    primaryEmail: "yuanshyong [at] mail.nutn.edu.tw",
+    permanentEmail: "shyong224 [at] gmail.com",
     address: "700臺南市中西區五妃里樹林街二段33號格致號樓 C209-3 ｜ No. 33, Sec. 2, Shu-Lin St., West Central District, Tainan City 700301, Taiwan"
   },
 
