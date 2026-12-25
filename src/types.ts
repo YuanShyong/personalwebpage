@@ -8,6 +8,11 @@ export interface ProfileConfig {
   primaryEmail: string;
   permanentEmail: string;
   avatarImage: string;
+  avatarVariants?: {
+    src: string;
+    label: string;
+    position?: string;
+  }[];
   cvLink: string;
   links: {
     name: string;

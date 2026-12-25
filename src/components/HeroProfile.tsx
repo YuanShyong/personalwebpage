@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ProfileConfig } from '../types';
 
 interface HeroProfileProps {
@@ -7,6 +8,31 @@ interface HeroProfileProps {
 }
 
 export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) => {
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [failedImages, setFailedImages] = useState<string[]>([]);
+  const reduceMotion = useReducedMotion();
+  const photoCount = 1 + (profile.avatarVariants?.length ?? 0);
+  const canRotate = photoCount > 1;
+  const activeIndex = photoIndex % photoCount;
+  const variant = activeIndex > 0 ? profile.avatarVariants?.[activeIndex - 1] : undefined;
+  const image = variant?.src ?? profile.avatarImage;
+  const alt = variant ? `${profile.name} — ${variant.label}` : profile.name;
+
+  useEffect(() => {
+    for (const variant of profile.avatarVariants ?? []) {
+      const preload = new Image();
+      preload.src = variant.src;
+    }
+  }, [profile.avatarVariants]);
+
+  function handleAvatarClick() {
+    if (canRotate) {
+      setPhotoIndex(index => (index + 1) % photoCount);
+    } else {
+      onExplode?.();
+    }
+  }
+
   return (
     <section className="relative my-6 bg-slate-950/80 border-l-4 border-l-emerald-400 border border-slate-800/90 rounded-xl p-6 sm:p-8 shadow-2xl backdrop-blur-md overflow-hidden">
       {/* Decorative emerald subtle radial glow */}
@@ -14,29 +40,43 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) 
 
       <div className="relative flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
         {/* Avatar / Photo Container */}
-        <div className="relative group cursor-pointer shrink-0" onClick={onExplode}>
-          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-emerald-400 shadow-xl bg-slate-900 flex items-center justify-center text-slate-400 transition-all duration-300">
-            {profile.avatarImage ? (
-              <img
-                src={profile.avatarImage}
-                alt={profile.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                onError={(e) => {
-                  (e.target as HTMLElement).style.display = 'none';
-                  const parent = (e.target as HTMLElement).parentElement;
-                  if (parent) {
-                    parent.innerHTML = '<i class="fa-solid fa-user-graduate text-5xl text-emerald-400"></i>';
-                  }
-                }}
-              />
-            ) : (
-              <i className="fa-solid fa-user-graduate text-5xl text-emerald-400"></i>
-            )}
-          </div>
-          <div className="absolute -bottom-1 -right-1 bg-emerald-400 text-slate-950 p-1.5 rounded-full shadow-lg border border-slate-950 text-xs" title="Click avatar to detonate node explosion!">
-            <i className="fa-solid fa-burst text-slate-950 animate-spin"></i>
-          </div>
-        </div>
+        <button
+          type="button"
+          className="relative group shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+          onClick={handleAvatarClick}
+          aria-label={canRotate ? `Change profile photo. Current: ${variant?.label ?? 'Original photo'}` : 'Trigger node explosion'}
+          title={canRotate ? 'Click to change profile photo' : 'Click avatar to detonate node explosion!'}
+          style={{ perspective: 600 }}
+        >
+          <span className="relative block w-28 h-28 sm:w-36 sm:h-36">
+            <AnimatePresence initial={false} mode="wait">
+              <motion.span
+                key={activeIndex}
+                initial={{ rotateY: reduceMotion ? 0 : -90 }}
+                animate={{ rotateY: 0 }}
+                exit={{ rotateY: reduceMotion ? 0 : 90 }}
+                transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeInOut' }}
+                className="absolute inset-0 rounded-full overflow-hidden border-2 border-emerald-400 shadow-xl bg-slate-900 flex items-center justify-center"
+                style={{ backfaceVisibility: 'hidden' }}
+              >
+                {image && !failedImages.includes(image) ? (
+                  <img
+                    src={image}
+                    alt={alt}
+                    className="w-full h-full object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-300"
+                    style={{ objectPosition: variant?.position }}
+                    onError={() => setFailedImages(previous => [...previous, image])}
+                  />
+                ) : (
+                  <i className="fa-solid fa-user-graduate text-5xl text-emerald-400" aria-hidden="true"></i>
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          <span className="absolute -bottom-1 -right-1 bg-emerald-400 text-slate-950 p-1.5 rounded-full shadow-lg border border-slate-950 text-xs" aria-hidden="true">
+            <i className={canRotate ? 'fa-solid fa-rotate' : 'fa-solid fa-burst motion-safe:animate-spin'}></i>
+          </span>
+        </button>
 
         {/* Profile Details */}
         <div className="flex-1 text-center md:text-left space-y-3">

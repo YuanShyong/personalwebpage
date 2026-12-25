@@ -14,6 +14,10 @@ const siteConfig = {
     primaryEmail: "yuanshyong [at] mail.nutn.edu.tw",
     permanentEmail: "shyong224 [at] gmail.com",
     avatarImage: "profile.jpg",
+    avatarVariants: [
+      { src: "profile-2d.webp", label: "2D illustration", position: "center top" },
+      { src: "profile-3d.webp", label: "3D figurine", position: "center top" },
+    ],
     cvLink: "cv.pdf",
     links: [
       { name: "Google Scholar", icon: "fa-solid fa-graduation-cap", url: "https://scholar.google.com.tw/citations?user=v3hHG8gAAAAJ&hl=zh-CN" },
