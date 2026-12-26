@@ -4,8 +4,8 @@ export default {
   title: "Mean Curvature Flow",
   sections: [
     {
-      question: "Why does a shrinking sphere speed up?",
-      introduction: "Under mean curvature flow, the normal velocity of a surface is its mean curvature vector. A sphere of radius R in three dimensions moves inward at speed 2/R. As the sphere shrinks, it speeds up. Other surfaces can move without changing shape. I study translating solitons, which move by translation at a constant velocity.",
+      question: "What is a geometric flow?",
+      introduction: "A geometric flow is a rule for how a shape changes over time. In many geometric flows, curvature determines the speed of motion. Under mean curvature flow, the signed normal speed of a surface equals its mean curvature H (V = H).",
       figure: {
         src: "shrinking-sphere.webp",
         alt: "Three successive views of a round sphere shrinking under mean curvature flow."

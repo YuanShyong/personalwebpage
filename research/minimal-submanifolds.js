@@ -4,8 +4,8 @@ export default {
   title: "Minimal Submanifolds",
   sections: [
     {
-      question: "Can a curved surface have zero mean curvature?",
-      introduction: "Dip two circular rings in soapy water and pull them gently apart. The film between them can form a catenoid. At each point, the two principal curvatures are equal in magnitude and opposite in sign. They cancel, so the mean curvature is zero. In higher dimensions, we call a submanifold minimal when its mean curvature vector vanishes.",
+      question: "Which surface has the least area for a given boundary?",
+      introduction: "This is Plateau’s problem. A smooth surface that minimizes area with its boundary held fixed must have zero mean curvature in its interior. You can see an example by dipping two closely spaced, parallel wire rings into soapy water. The film between them can form a catenoid.",
       figure: {
         src: "catenoid.webp",
         alt: "A catenoid spanning two circular rings, with a narrow waist halfway between them."
