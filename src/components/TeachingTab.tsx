@@ -1,6 +1,6 @@
 import React from 'react';
 import { TeachingConfigData, Course } from '../types';
-import { FormattedMathText } from './KatexMath';
+import { ChevronRight } from 'lucide-react';
 
 interface TeachingTabProps {
   data: TeachingConfigData;
@@ -39,16 +39,13 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
               Academic Courses & Course Pages
             </h3>
           </div>
-          <span className="text-xs font-mono text-emerald-400 font-semibold bg-slate-900 border border-slate-800 px-3 py-1 rounded hidden sm:inline-block">
-            Click any course to view its dedicated webpage
-          </span>
         </div>
 
         <div className="space-y-6">
           {data.experience.map((exp, i) => (
             <div
               key={i}
-              className="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-6 shadow-xl backdrop-blur-md space-y-4 transition"
+              className="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 sm:px-6 shadow-xl backdrop-blur-md transition"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div>
@@ -60,54 +57,32 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
                 </span>
               </div>
 
-              <div className="text-xs sm:text-sm text-slate-300 font-sans">
-                <span className="font-semibold text-slate-200">Main Subject Areas: </span>
-                <span>{exp.courses}</span>
-              </div>
-
-              {/* Detailed Interactive Course Cards */}
-              {exp.courseList && exp.courseList.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  {exp.courseList.map((crs, cIdx) => (
-                    <div
-                      key={cIdx}
-                      onClick={() => onSelectCourse && onSelectCourse(crs)}
-                      className="bg-slate-950/90 border border-slate-800/90 hover:border-emerald-400 rounded-xl p-4 space-y-3 cursor-pointer transition group shadow-md flex flex-col justify-between"
-                    >
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 font-mono">
-                          <span className="font-extrabold text-sm text-emerald-300 group-hover:text-emerald-400 transition flex items-center gap-1.5">
-                            <i className="fa-solid fa-graduation-cap text-xs"></i>
-                            <span>{crs.code ? `${crs.code}: ` : ''}{crs.name}</span>
-                          </span>
-                          {crs.semester && (
-                            <span className="text-[10px] text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded font-mono">
-                              {crs.semester}
-                            </span>
-                          )}
-                        </div>
-                        {crs.description && (
-                          <p className="text-xs text-slate-300 leading-relaxed font-sans line-clamp-3">
-                            <FormattedMathText text={crs.description} />
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <span className="text-[11px] text-slate-400">
-                          {crs.level || 'Undergraduate'}
-                        </span>
+              {exp.courseList?.length ? (
+                <ul className="divide-y divide-slate-800">
+                  {exp.courseList.map(course => {
+                    const name = course.name.match(/^[\p{Script=Han}（）]+(?=\s*[A-Za-z])/u)?.[0] ?? course.name;
+                    const term = course.semester?.replace(/（\d+-\d+）$/, '');
+                    return (
+                      <li key={course.id ?? course.name}>
                         <button
                           type="button"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 group-hover:text-emerald-300 uppercase tracking-wider transition"
+                          onClick={() => onSelectCourse?.(course)}
+                          title="Open Course Page"
+                          className="group flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md py-2.5 text-left hover:bg-emerald-500/10 focus-visible:outline-2 focus-visible:outline-emerald-400 sm:px-2"
                         >
-                          <span>Open Course Page</span>
-                          <i className="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition"></i>
+                          <span className="min-w-0 flex-1 text-sm font-semibold text-heading">
+                            {course.code && <span className="font-mono text-emerald-300">{course.code}: </span>}
+                            {name}
+                          </span>
+                          {term && <span className="shrink-0 font-mono text-xs text-slate-400">{term}</span>}
+                          <ChevronRight size={16} className="shrink-0 text-emerald-400" aria-hidden="true" />
                         </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="text-sm text-slate-300">{exp.courses}</p>
               )}
             </div>
           ))}
