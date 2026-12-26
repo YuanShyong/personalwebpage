@@ -321,7 +321,7 @@ const teachingConfig = {
       event: "NCTS-IBS CGP Joint Workshop 2026",
       title: "Bernstein-Type Theorem for Stable Exterior Free-Boundary Minimal Hypersurfaces",
       location: "Taipei, Taiwan",
-      link: "https://ncts.ntu.edu.tw/news/Events/conferences/5929?time=past",
+      link: "https://ncts.ntu.edu.tw/news/Events/conferences/5929",
       type: "past"
     },
     {
@@ -374,7 +374,7 @@ const teachingConfig = {
       date: "Jan 2026",
       event: "2026 TMS Annual Meeting",
       title: "Rigidity and Stability of Graphical Translators and λ-Translating Hypersurfaces",
-      location: "Taiwan Mathematical Society",
+      location: "National Chung Cheng University, Chiayi, Taiwan",
       link: "https://2026tms-en.tms.org.tw/abstract/special-sessions",
       type: "past"
     },
