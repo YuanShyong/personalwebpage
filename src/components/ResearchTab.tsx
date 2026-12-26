@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ResearchExplorer } from './ResearchExplorer';
 import { ResearchConfigData, Talk } from '../types';
 import { FormattedMathText } from './KatexMath';
 
@@ -36,11 +37,13 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
         </p>
       </section>
 
-      {/* 02 Research Categories */}
+      <ResearchExplorer />
+
+      {/* 03 Research Categories */}
       <section className="space-y-4">
         <div className="flex items-center gap-4 border-b border-slate-800 pb-3">
           <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-            02
+            03
           </div>
           <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
             Research Themes & Problem Areas
@@ -80,13 +83,13 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
         </div>
       </section>
 
-      {/* 03 Academic Talks & Seminars */}
+      {/* 04 Academic Talks & Seminars */}
       {talks.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-3">
             <div className="flex items-center gap-4">
               <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-                03
+                04
               </div>
               <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
                 Academic Talks & Presentations
