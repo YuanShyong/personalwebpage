@@ -74,10 +74,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen flex flex-col font-sans text-slate-100 bg-page selection:bg-blue-500 selection:text-white overflow-x-hidden">
       {/* Interactive Physics Simulation Background Canvas */}
-      <PhysicsBackground
-        mode="constellation"
-        colorTheme="academic"
-      />
+      <PhysicsBackground />
 
       {/* Top Sticky Header Navigation */}
       <HeaderNav

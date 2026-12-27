@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export type PhysicsMode = 'constellation' | 'attract' | 'repel' | 'orbit' | 'curvatureFlow';
-export type ColorTheme = 'academic' | 'cyberpunk' | 'sunset' | 'emerald';
+export type PhysicsMode = 'attract' | 'repel' | 'orbit' | 'curvatureFlow';
+export type ColorTheme = 'academic' | 'sunset';
 
 interface PhysicsBackgroundProps {
   mode?: PhysicsMode;
@@ -46,14 +46,12 @@ const MATH_SYMBOLS = [
 
 const THEME_COLORS: Record<ColorTheme, string[]> = {
   academic: ['#3b82f6', '#60a5fa', '#93c5fd', '#10b981', '#34d399', '#818cf8'],
-  cyberpunk: ['#ec4899', '#a855f7', '#06b6d4', '#f59e0b', '#3b82f6', '#f43f5e'],
   sunset: ['#f97316', '#fb7185', '#e11d48', '#c084fc', '#fbbf24', '#f43f5e'],
-  emerald: ['#4ade80', '#10b981', '#34d399', '#059669', '#6ee7b7', '#a7f3d0']
 };
 
 export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
-  mode = 'constellation',
-  colorTheme = 'emerald',
+  mode = 'curvatureFlow',
+  colorTheme = 'academic',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const nodesRef = useRef<NodeParticle[]>([]);
@@ -66,11 +64,18 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
   const [currentMode, setCurrentMode] = useState<PhysicsMode>(mode);
   const [currentTheme, setCurrentTheme] = useState<ColorTheme>(colorTheme);
-  const [gravity, setGravity] = useState<number>(0);
   const nodeCount = 64;
   const [showConnections, setShowConnections] = useState<boolean>(true);
   const [explosionCounter, setExplosionCounter] = useState<number>(0);
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(false);
+
+  // Apply display changes without restarting the animation or clearing bursts.
+  const paletteRef = useRef(THEME_COLORS[currentTheme]);
+  const connectionsRef = useRef(showConnections);
+  useEffect(() => {
+    paletteRef.current = THEME_COLORS[currentTheme];
+    connectionsRef.current = showConnections;
+  }, [currentTheme, showConnections]);
 
   // Sync props to state if props change
   useEffect(() => {
@@ -83,7 +88,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
   // Spawn initial ambient nodes
   const initNodes = (width: number, height: number, count: number) => {
-    const palette = THEME_COLORS[currentTheme];
+    const palette = paletteRef.current;
     const newNodes: NodeParticle[] = [];
 
     for (let i = 0; i < count; i++) {
@@ -110,7 +115,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
   // Helper to trigger exploding node burst at (x, y)
   const triggerExplosionAt = (x: number, y: number, burstCount = 24) => {
-    const palette = THEME_COLORS[currentTheme];
+    const palette = paletteRef.current;
     const newParticles: NodeParticle[] = [];
 
     for (let i = 0; i < burstCount; i++) {
@@ -259,26 +264,13 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         }
       }
 
-      if (showConnections && currentMode === 'constellation') {
-        for (let i = 0; i < nodeCount; i++) {
-          const first = nodes[i];
-          for (let j = i + 1; j < nodeCount; j++) {
-            const second = nodes[j];
-            const distance = Math.hypot(second.x - first.x, second.y - first.y);
-            if (distance < 140) {
-              drawLink(first, second, (1 - distance / 140) * 0.35);
-            }
-          }
-        }
-      }
-
       // Group adjacent nodes into arms, rays or closed curves.
       const groupSize = currentMode === 'repel' ? 4 : 16;
       const closed = currentMode === 'orbit' || currentMode === 'curvatureFlow';
-      const palette = THEME_COLORS[currentTheme];
+      const palette = paletteRef.current;
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
-        const guided = currentMode !== 'constellation' && n.life === undefined;
+        const guided = n.life === undefined;
         if (guided) {
           const group = Math.floor(i / groupSize);
           const fraction = (i % groupSize) / groupSize;
@@ -313,11 +305,11 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
           const x = radius * Math.cos(angle);
           const y = radius * aspect * Math.sin(angle);
-          // Return to the moving path after a burst, with gravity pulling downward.
+          // Return to the moving path after a burst.
           const offsetX = n.offsetX ?? 0;
           const offsetY = n.offsetY ?? 0;
           n.vx = (n.vx - 0.025 * offsetX) * 0.87;
-          n.vy = (n.vy - 0.025 * offsetY + gravity * 0.6) * 0.87;
+          n.vy = (n.vy - 0.025 * offsetY) * 0.87;
           n.offsetX = offsetX + n.vx;
           n.offsetY = offsetY + n.vy;
           n.x = centerX + x * Math.cos(tilt) - y * Math.sin(tilt) + n.offsetX;
@@ -325,10 +317,8 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
           n.color = palette[group % palette.length];
           n.alpha = opacity * 0.9;
         } else {
-          n.vy += gravity * 0.1;
-          const damping = n.life === undefined && gravity === 0 && Math.hypot(n.vx, n.vy) < 0.85 ? 1 : 0.985;
-          n.vx *= damping;
-          n.vy *= damping;
+          n.vx *= 0.985;
+          n.vy *= 0.985;
           n.x += n.vx;
           n.y += n.vy;
         }
@@ -396,7 +386,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         ctx.restore();
       }
 
-      if (showConnections && currentMode !== 'constellation') {
+      if (connectionsRef.current) {
         for (let i = 0; i < nodeCount; i++) {
           const last = (i + 1) % groupSize === 0;
           const next = nodes[last ? i + 1 - groupSize : i + 1];
@@ -419,7 +409,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
       window.removeEventListener('pointermove', trackPointer);
       document.documentElement.removeEventListener('pointerleave', handleMouseLeave);
     };
-  }, [currentMode, currentTheme, gravity, nodeCount, showConnections]);
+  }, [currentMode, nodeCount]);
 
   // Handler for trigger all nodes explode
   const explodeAll = () => {
@@ -509,14 +499,13 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
               </button>
             </div>
 
-            {/* Mouse Force Modes */}
+            {/* Motion patterns */}
             <div>
               <label className="block text-[11px] font-medium text-slate-300 mb-1">
                 Motion Pattern
               </label>
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                 {[
-                  { id: 'constellation', label: '🕸️ Constellation' },
                   { id: 'attract', label: '🧲 Inward Spiral' },
                   { id: 'repel', label: '💥 Radial Repulsion' },
                   { id: 'orbit', label: '🪐 Planetary Orbit' },
@@ -544,57 +533,39 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
                 Color Palette:
               </label>
               <div className="flex gap-1.5">
-                {[
-                  { id: 'academic', label: 'Academic' },
-                  { id: 'cyberpunk', label: 'Cyber' },
-                  { id: 'sunset', label: 'Sunset' },
-                  { id: 'emerald', label: 'Emerald' },
-                ].map((thm) => (
+                {(['academic', 'sunset'] as const).map(theme => (
                   <button
-                    key={thm.id}
-                    onClick={() => setCurrentTheme(thm.id as ColorTheme)}
-                    className={`flex-1 py-1 rounded text-[10px] font-medium transition cursor-pointer ${
-                      currentTheme === thm.id
-                        ? 'bg-blue-500 text-white font-bold'
+                    key={theme}
+                    aria-pressed={currentTheme === theme}
+                    onClick={() => setCurrentTheme(theme)}
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-md py-2 text-[11px] font-medium transition cursor-pointer ${
+                      currentTheme === theme
+                        ? 'bg-slate-900 text-heading ring-1 ring-emerald-400'
                         : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200'
                     }`}
                   >
-                    {thm.label}
+                    <span aria-hidden="true" className="flex gap-0.5">
+                      {THEME_COLORS[theme].slice(0, 4).map(color => (
+                        <span key={color} className="size-2 rounded-full" style={{ backgroundColor: color }} />
+                      ))}
+                    </span>
+                    {theme === 'academic' ? 'Academic' : 'Sunset'}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Adjustments */}
-            <div className="space-y-2 pt-1 border-t border-slate-800">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-slate-400">Gravity:</span>
-                <div className="flex gap-1">
-                  {[0, 0.5, 1.5].map((gVal) => (
-                    <button
-                      key={gVal}
-                      onClick={() => setGravity(gVal)}
-                      className={`px-2 py-0.5 rounded text-[10px] ${
-                        gravity === gVal ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'
-                      }`}
-                    >
-                      {gVal === 0 ? 'Zero G' : `${gVal}g`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-slate-400">Node Connections:</span>
-                <button
-                  onClick={() => setShowConnections(!showConnections)}
-                  className={`px-2 py-0.5 rounded text-[10px] font-medium ${
-                    showConnections ? 'bg-blue-600/80 text-white' : 'bg-slate-800 text-slate-400'
-                  }`}
-                >
-                  {showConnections ? 'Visible ON' : 'Hidden OFF'}
-                </button>
-              </div>
+            <div className="flex items-center justify-between border-t border-slate-800 pt-2 text-[11px]">
+              <span className="text-slate-400">Node Connections:</span>
+              <button
+                aria-pressed={showConnections}
+                onClick={() => setShowConnections(!showConnections)}
+                className={`px-2 py-0.5 rounded text-[10px] font-medium ${
+                  showConnections ? 'bg-blue-600/80 text-white' : 'bg-slate-800 text-slate-400'
+                }`}
+              >
+                {showConnections ? 'Visible ON' : 'Hidden OFF'}
+              </button>
             </div>
           </div>
         )}
