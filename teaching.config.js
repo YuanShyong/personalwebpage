@@ -208,7 +208,7 @@ const teachingConfig = {
         {
           id: "150014-prob-theory",
           code: "150014",
-          name: "幾率論 Probability Theory",
+          name: "機率論 Probability Theory",
           semester: "Fall 2026",
           level: "Undergraduate",
           institution: "NUTN",

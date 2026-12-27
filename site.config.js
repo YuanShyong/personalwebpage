@@ -27,7 +27,7 @@ const siteConfig = {
   },
 
   home: {
-    tagline: "Assistant Professor in Department of Applied Mathematic at National University of Tainan.",
+    tagline: "Assistant Professor in Department of Applied Mathematics at National University of Tainan.",
     bioParagraphs: [
       "My family name is Ooi, and Yuan Shyong is my given name. Starting Fall 2026, I am an Assistant Professor in the Department of Applied Mathematics at the National University of Tainan (國立臺南大學).",
       "My research interests lie in differential geometry and geometric analysis, with a particular focus on minimal submanifolds, mean curvature flow, and geometric partial differential equations.",
@@ -41,7 +41,7 @@ const siteConfig = {
     affiliation: "Department of Applied Mathematics, National University of Tainan (NUTN)",
     primaryEmail: "yuanshyong [at] mail.nutn.edu.tw",
     permanentEmail: "shyong224 [at] gmail.com",
-    address: "700臺南市中西區五妃里樹林街二段33號格致號樓 C209-3 ｜ No. 33, Sec. 2, Shu-Lin St., West Central District, Tainan City 700301, Taiwan"
+    address: "700臺南市中西區五妃里樹林街二段33號格致樓 C209-3 ｜ No. 33, Sec. 2, Shu-Lin St., West Central District, Tainan City 700301, Taiwan"
   },
 
   miscLinks: [

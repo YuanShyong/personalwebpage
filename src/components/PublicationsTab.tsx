@@ -31,6 +31,22 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
     return matchesSearch && matchesTag;
   });
 
+  filtered.sort((a, b) => Number(b.year) - Number(a.year));
+  const sections = [
+    {
+      title: 'Preprints & Submitted',
+      papers: filtered.filter(pub => pub.status === 'preprint' || pub.status === 'submitted'),
+    },
+    {
+      title: 'Published Articles',
+      papers: filtered.filter(pub => pub.status === 'published'),
+    },
+    {
+      title: 'In Preparation',
+      papers: filtered.filter(pub => pub.status === 'in_preparation'),
+    },
+  ].filter(section => section.papers.length > 0);
+
   const handleCopyBibtex = (id: string, bibtex?: string) => {
     if (!bibtex) return;
     navigator.clipboard.writeText(bibtex);
@@ -109,21 +125,25 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
       </section>
 
       {/* Publications List */}
-      <div className="space-y-4">
-        {filtered.length === 0 ? (
-          <div className="text-center py-12 bg-slate-900/60 rounded-2xl border border-slate-800 text-slate-400 text-sm">
-            No publications found matching "{searchQuery}".
-          </div>
-        ) : (
-          filtered.map((pub) => (
+      {filtered.length === 0 && (
+        <div className="text-center py-12 bg-slate-900/60 rounded-2xl border border-slate-800 text-slate-400 text-sm">
+          No publications found matching "{searchQuery}".
+        </div>
+      )}
+      {sections.map(({ title, papers }) => (
+        <section key={title} className="space-y-4">
+          <h3 className="border-b border-slate-800 pb-3 text-xl font-bold uppercase tracking-tight text-heading">
+            {title}
+          </h3>
+          {papers.map(pub => (
             <div
               key={pub.id}
               className="bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-6 shadow-xl backdrop-blur-md space-y-3 transition group"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                <h3 className="font-bold text-base sm:text-lg text-heading group-hover:text-blue-300 transition">
+                <h4 className="font-bold text-base sm:text-lg text-heading group-hover:text-blue-300 transition">
                   <FormattedMathText text={pub.title} />
-                </h3>
+                </h4>
                 <span className="self-start sm:self-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">
                   {pub.year}
                 </span>
@@ -224,9 +244,9 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
                 </div>
               )}
             </div>
-          ))
-        )}
-      </div>
+          ))}
+        </section>
+      ))}
     </div>
   );
 };

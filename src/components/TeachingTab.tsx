@@ -1,6 +1,6 @@
 import React from 'react';
 import { TeachingConfigData, Course } from '../types';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, ExternalLink } from 'lucide-react';
 
 interface TeachingTabProps {
   data: TeachingConfigData;
@@ -136,18 +136,18 @@ export const TeachingTab: React.FC<TeachingTabProps> = ({ data, onSelectCourse }
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/40 text-xs transition group"
+                  className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/40 text-xs transition group"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <i className={`${res.icon || 'fa-solid fa-link'} text-emerald-400 text-sm`}></i>
-                    <div>
+                  <div className="flex min-w-0 items-center gap-2.5 pr-4">
+                    <i className={`${res.icon || 'fa-solid fa-link'} shrink-0 text-emerald-400 text-sm`}></i>
+                    <div className="min-w-0 wrap-anywhere">
                       <div className="font-semibold text-heading group-hover:text-emerald-300 transition">
                         {res.title}
                       </div>
                       <div className="text-[11px] text-slate-400 font-sans">{res.description}</div>
                     </div>
                   </div>
-                  <i className="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-emerald-400 text-xs"></i>
+                  <ExternalLink size={14} aria-hidden="true" className="shrink-0 text-slate-500 group-hover:text-emerald-400" />
                 </a>
               ))}
             </div>
