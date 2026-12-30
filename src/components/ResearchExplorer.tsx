@@ -67,9 +67,13 @@ export function ResearchExplorer() {
                 <div className="flex flex-col items-center gap-3 md:flex-row md:gap-6">
                   <div className="flex-1 space-y-2">
                     <h4 className="text-lg font-bold leading-snug text-heading sm:text-xl">{section.question}</h4>
-                    <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                      <FormattedMathText text={section.introduction} />
-                    </p>
+                    <div className="space-y-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                      {section.introduction.split(/\n\s*\n/).map((para: string, idx: number) => (
+                        <p key={idx}>
+                          <FormattedMathText text={para.trim()} />
+                        </p>
+                      ))}
+                    </div>
                   </div>
                   {section.figure && (
                     <img src={section.figure.src} alt={section.figure.alt} width="960" height="576"

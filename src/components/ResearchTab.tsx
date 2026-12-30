@@ -32,9 +32,13 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
           </div>
         </div>
 
-        <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-          <FormattedMathText text={data.researchStatement} />
-        </p>
+        <div className="space-y-3.5 text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+          {data.researchStatement.split(/\n\s*\n/).map((para, idx) => (
+            <p key={idx}>
+              <FormattedMathText text={para.trim()} />
+            </p>
+          ))}
+        </div>
       </section>
 
       <ResearchExplorer />

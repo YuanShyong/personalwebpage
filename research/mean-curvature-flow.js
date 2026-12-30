@@ -4,8 +4,10 @@ export default {
   title: "Mean Curvature Flow",
   sections: [
     {
-      question: "What is a geometric flow?",
-      introduction: "A geometric flow is a rule for how a shape changes over time. In many geometric flows, curvature determines the speed of motion. Under mean curvature flow, the signed normal speed of a surface equals its mean curvature H (V = H).",
+      question: "How does a surface change when curvature drives its motion?",
+      introduction: `Imagine letting a surface relax so that every point drifts inward at a speed equal to its mean curvature. Under this process, called mean curvature flow, sharp bumps iron themselves out quickly while a round sphere shrinks steadily, picking up speed as its radius gets smaller until it disappears in finite time. Much like the heat equation smooths out temperature, mean curvature flow smooths out geometry and decreases area as fast as possible.
+
+Most surfaces change shape in complicated ways as they evolve, but certain special surfaces, known as solitons or self-similar solutions, keep their shape intact throughout the flow, moving only by scaling, translation, or rotation. The shrinking sphere above is the simplest example; others glide forward at a constant speed, expand outward from cones, or sweep out a steady rotation. Because zooming in on a developing pinch or collapse typically reveals one of these self-similar profiles, classifying solitons and understanding when they are rigid is key to understanding how singularities form.`,
       figure: {
         src: "shrinking-sphere.webp",
         alt: "Three successive views of a round sphere shrinking under mean curvature flow."

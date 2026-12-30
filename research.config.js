@@ -5,7 +5,9 @@
 // =========================================================================
 
 const researchConfig = {
-  researchStatement: "My research focuses on minimal submanifolds and mean curvature flow. In higher codimension, I study uniqueness for minimal graphs and construct minimal submanifolds with isolated singularities. My work on exterior free boundary minimal submanifolds concerns rigidity and sharp trace inequalities. In mean curvature flow, I study graphical and periodic translating solitons. I also investigate stability and rigidity for λ-translating hypersurfaces, a generalization of translators.",
+  researchStatement: `I work in differential geometry and geometric analysis, mainly on minimal submanifolds and mean curvature flow. A recurring question in my research is what happens to solutions of geometric PDEs once we step outside the classical setting of minimal hypersurfaces in Euclidean space. In higher codimension, the minimal surface equation becomes a coupled elliptic system, and properties we take for granted in codimension one (uniqueness for the Dirichlet problem, automatic stability of graphs, and interior regularity) can all fail. On this side, I have studied geometric bounds on the singular values of a map that restore uniqueness for minimal graphs, as well as perturbative constructions of non-conical minimal submanifolds near an isolated singularity. Lately I have also been looking at minimal submanifolds in exterior domains with a free boundary, where sharp trace inequalities lead to Bernstein-type rigidity results.
+
+The other half of my work concerns mean curvature flow, especially translating solitons: hypersurfaces that move by pure translation at constant velocity and arise as blow-up models for Type II singularities. Because translators can also be viewed as minimal hypersurfaces in a conformally weighted metric, many questions from minimal surface theory have natural counterparts here, though often with very different answers. My work in this direction examines when global geometry forces a translator to be simple, including flatness of entire graphical translators moving off the graphing axis, the asymptotic behavior and classification of translators that are periodic along their direction of motion, and stability and rigidity questions for λ-translating hypersurfaces.`,
 
   // Research Themes & Categories
   researchCategories: [
@@ -13,22 +15,22 @@ const researchConfig = {
       id: "minimal-submanifolds",
       title: "Minimal Submanifolds",
       icon: "fa-solid fa-shapes",
-      description: "I study the existence, uniqueness, and rigidity of minimal submanifolds, with particular attention to higher codimension and free-boundary problems.",
+      description: "Higher-codimension phenomena, isolated singularities, and free-boundary problems.",
       items: [
-        "Uniqueness for the Dirichlet problem for the minimal surface system under conditions on the singular values of the differential.",
-        "Existence of nonconical minimal submanifolds with isolated singularities in higher codimension.",
-        "Bernstein-type rigidity for stable exterior free boundary minimal hypersurfaces and sharp trace inequalities for exterior free boundary minimal submanifolds."
+        "Dirichlet uniqueness in general codimension: finding singular-value conditions under which the area functional stays convex enough to rule out distinct minimal graphs sharing the same boundary.",
+        "Isolated singularities beyond cones: perturbing truncated minimal cones in higher codimension to construct minimal submanifolds with a genuine non-conical isolated singular point.",
+        "Exterior free-boundary problems: proving sharp trace inequalities in arbitrary codimension and Bernstein-type rigidity for stable minimal hypersurfaces outside a barrier."
       ]
     },
     {
       id: "geometric-flow",
       title: "Mean Curvature Flow",
       icon: "fa-solid fa-water",
-      description: "I study translating solitons of mean curvature flow and related hypersurfaces, focusing on rigidity, asymptotic geometry, and stability.",
+      description: "Translating solitons, asymptotic geometry, and weighted mean curvature.",
       items: [
-        "Rigidity of graphical translators whose translation direction is not parallel to the graphing direction.",
-        "Asymptotic geometry and rigidity of periodic translating solitons.",
-        "Stability and rigidity of λ-translating hypersurfaces."
+        "Non-vertical graphical translators: showing that an entire graphical translator moving off the graphing axis must be a flat plane under mean convexity, low-entropy, or gradient-growth conditions.",
+        "Periodic translating solitons: proving flatness under quadratic area growth for translators periodic along their motion, and classifying cylindrical ends with bounded Hessian into planes and helicoids.",
+        "λ-translating hypersurfaces: studying stability and rigidity for surfaces of constant weighted mean curvature H − ⟨T, ν⟩ = λ, extending translator theory away from λ = 0."
       ]
     }
   ],
