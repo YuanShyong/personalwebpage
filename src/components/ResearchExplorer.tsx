@@ -25,14 +25,9 @@ export function ResearchExplorer() {
 
   return (
     <section aria-labelledby="explore-heading" className="space-y-4">
-      <div className="flex items-center gap-4">
-        <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-          02
-        </div>
-        <h3 id="explore-heading" className="text-xl font-bold uppercase tracking-tight text-heading">
-          Explore My Research
-        </h3>
-      </div>
+      <h3 id="explore-heading" className="font-serif font-semibold text-xl sm:text-2xl tracking-tight text-heading">
+        Explore My Research
+      </h3>
 
       <div className="rounded-xl border border-slate-800 bg-slate-950/80 shadow-xl backdrop-blur-md">
         <div role="tablist" aria-labelledby="explore-heading" className="grid grid-cols-2 border-b border-slate-800">
@@ -65,9 +60,9 @@ export function ResearchExplorer() {
             {topic.sections.map(section => (
               <article key={section.question} className="space-y-5 py-6">
                 <div className="flex flex-col items-center gap-3 md:flex-row md:gap-6">
-                  <div className="flex-1 space-y-2">
-                    <h4 className="text-lg font-bold leading-snug text-heading sm:text-xl">{section.question}</h4>
-                    <div className="space-y-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <div className="flex-1 space-y-2.5 max-w-2xl">
+                    <h4 className="font-serif font-semibold text-xl sm:text-2xl leading-snug text-heading">{section.question}</h4>
+                    <div className="space-y-3.5 text-[15px] sm:text-base leading-7 text-slate-300">
                       {section.introduction.split(/\n\s*\n/).map((para: string, idx: number) => (
                         <p key={idx}>
                           <FormattedMathText text={para.trim()} />

@@ -34,7 +34,7 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) 
   }
 
   return (
-    <section className="relative my-6 bg-slate-950/80 border-l-4 border-l-emerald-400 border border-slate-800/90 rounded-xl p-6 sm:p-8 shadow-2xl backdrop-blur-md overflow-hidden">
+    <section className="relative mb-8 bg-slate-950/80 border-l-4 border-l-emerald-400 border border-slate-800/90 rounded-xl p-6 sm:p-8 shadow-2xl backdrop-blur-md overflow-hidden">
       {/* Decorative emerald subtle radial glow */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -82,15 +82,15 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) 
         <div className="flex-1 text-center md:text-left space-y-3">
           <div>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3">
-              <h1 className="text-3xl sm:text-5xl font-black text-heading uppercase tracking-tighter leading-none">
+              <h1 className="font-serif font-semibold text-3xl sm:text-5xl text-heading tracking-tight leading-tight">
                 {profile.name}
               </h1>
-              <span className="text-lg sm:text-xl font-mono text-slate-400">
+              <span className="text-lg sm:text-xl font-sans text-slate-400">
                 ({profile.chineseName})
               </span>
             </div>
-            <p className="mt-2 text-emerald-400 font-mono text-xs sm:text-sm tracking-widest uppercase italic">
-              [ {profile.role} ]
+            <p className="mt-2 text-sm sm:text-base font-medium text-emerald-400">
+              {profile.role} · Differential Geometry &amp; Geometric Analysis
             </p>
           </div>
 
@@ -110,14 +110,14 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ profile, onExplode }) 
           </div>
 
           {/* Social Links Bar */}
-          <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2 font-mono">
+          <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2 font-sans text-xs font-medium">
             {profile.links.map((link) => (
               <a
                 key={link.name}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs uppercase tracking-tighter text-slate-300 hover:text-emerald-400 border-b border-transparent hover:border-emerald-400 pb-0.5 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-slate-300 hover:text-emerald-400 border-b border-transparent hover:border-emerald-400 pb-0.5 transition"
               >
                 <i className={`${link.icon} text-emerald-400`}></i>
                 <span>{link.name}</span>

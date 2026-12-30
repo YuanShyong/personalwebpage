@@ -61,27 +61,27 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
               </span>
             )}
             {course.semester && (
-              <span className="bg-slate-900 border border-slate-800 text-emerald-400 px-3 py-1 font-mono text-xs font-bold rounded">
-                [{course.semester}]
+              <span className="bg-slate-900 border border-slate-800 text-emerald-400 px-3 py-1 font-sans text-xs font-medium rounded">
+                {course.semester}
               </span>
             )}
             {course.level && (
-              <span className="bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 font-mono text-xs rounded">
+              <span className="bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1 font-sans text-xs rounded">
                 {course.level}
               </span>
             )}
             {course.institution && (
-              <span className="bg-slate-900 border border-slate-800 text-slate-400 px-3 py-1 font-mono text-xs rounded">
+              <span className="bg-slate-900 border border-slate-800 text-slate-400 px-3 py-1 font-sans text-xs rounded">
                 {course.institution}
               </span>
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-heading font-mono">
+          <h1 className="font-serif font-semibold text-2xl sm:text-4xl tracking-tight text-heading">
             {course.name}
           </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans max-w-3xl">
+          <p className="text-slate-300 text-[15px] sm:text-base leading-7 font-sans max-w-3xl">
             <FormattedMathText text={course.description || ''} />
           </p>
         </div>
@@ -126,8 +126,8 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
       {/* Course Announcements */}
       {course.announcements && course.announcements.length > 0 && (
         <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-          <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
-            <i className="fa-solid fa-bullhorn text-emerald-400"></i>
+          <h2 className="font-serif font-semibold text-xl text-heading flex items-center gap-2 border-b border-slate-800 pb-3">
+            <i className="fa-solid fa-bullhorn text-emerald-400 text-base"></i>
             <span>Course Announcements</span>
           </h2>
           <div className="space-y-3">
@@ -151,16 +151,16 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
           {/* Syllabus Topics */}
           {course.syllabus && course.syllabus.length > 0 && (
             <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-              <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
-                <i className="fa-solid fa-list-check text-emerald-400"></i>
-                <span>Weekly Schedule & Syllabus Topics</span>
+              <h2 className="font-serif font-semibold text-xl text-heading flex items-center gap-2 border-b border-slate-800 pb-3">
+                <i className="fa-solid fa-list-check text-emerald-400 text-base"></i>
+                <span>Weekly Schedule &amp; Syllabus Topics</span>
               </h2>
-              <div className="space-y-3 font-mono">
+              <div className="space-y-3 font-sans">
                 {course.syllabus.map((s, idx) => (
                   <div key={idx} className="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="bg-emerald-400/10 text-emerald-400 px-2 py-0.5 rounded font-bold">{s.week || `Topic ${idx + 1}`}</span>
-                      <span className="text-slate-200 font-bold">{s.topic}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="bg-emerald-400/10 text-emerald-400 px-2 py-0.5 rounded font-mono font-semibold shrink-0">{s.week || `Topic ${idx + 1}`}</span>
+                      <span className="text-slate-200 font-semibold text-right">{s.topic}</span>
                     </div>
                     {s.description && (
                       <p className="text-xs text-slate-400 font-sans pt-1 leading-relaxed">{s.description}</p>
@@ -174,11 +174,11 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
           {/* Textbook & References */}
           {course.textbook && (
             <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-3">
-              <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
-                <i className="fa-solid fa-book-open text-emerald-400"></i>
-                <span>Textbook & Required Readings</span>
+              <h2 className="font-serif font-semibold text-xl text-heading flex items-center gap-2 border-b border-slate-800 pb-3">
+                <i className="fa-solid fa-book-open text-emerald-400 text-base"></i>
+                <span>Textbook &amp; Required Readings</span>
               </h2>
-              <p className="text-sm text-slate-200 font-mono italic bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+              <p className="text-sm text-slate-200 font-serif italic bg-slate-900/80 p-4 rounded-xl border border-slate-800 leading-relaxed">
                 {course.textbook}
               </p>
             </section>
@@ -189,8 +189,8 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
         <div className="space-y-8">
           {/* Materials & Downloads */}
           <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-            <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
-              <i className="fa-solid fa-file-arrow-down text-emerald-400"></i>
+            <h2 className="font-serif font-semibold text-xl text-heading flex items-center gap-2 border-b border-slate-800 pb-3">
+              <i className="fa-solid fa-file-arrow-down text-emerald-400 text-base"></i>
               <span>Course Downloads</span>
             </h2>
 
@@ -220,11 +220,11 @@ export const CourseDetailPage: React.FC<CourseDetailPageProps> = ({ course, onBa
           {/* Grading Policy */}
           {course.gradingPolicy && (
             <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-3">
-              <h2 className="text-lg font-bold uppercase font-mono text-heading tracking-tight flex items-center gap-2 border-b border-slate-800 pb-3">
-                <i className="fa-solid fa-chart-pie text-emerald-400"></i>
+              <h2 className="font-serif font-semibold text-xl text-heading flex items-center gap-2 border-b border-slate-800 pb-3">
+                <i className="fa-solid fa-chart-pie text-emerald-400 text-base"></i>
                 <span>Grading Scheme</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 font-mono leading-relaxed bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+              <p className="text-sm text-slate-300 font-sans leading-relaxed bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
                 {course.gradingPolicy}
               </p>
             </section>

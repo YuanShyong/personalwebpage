@@ -1,21 +1,17 @@
 import React, { useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { FileText, Moon, Sun } from 'lucide-react';
 import { ProfileConfig } from '../types';
 
 interface HeaderNavProps {
   profile: ProfileConfig;
   activeTab: string;
   setActiveTab: (tab: string) => void;
-  onOpenConfigInspector?: () => void;
-  onTriggerExplosion?: () => void;
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
   profile,
   activeTab,
   setActiveTab,
-  onOpenConfigInspector,
-  onTriggerExplosion,
 }) => {
   const [isDay, setIsDay] = useState(() => document.documentElement.dataset.theme === 'day');
   const nextTheme = isDay ? 'night' : 'day';
@@ -41,91 +37,91 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-emerald-500/30 shadow-xl">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Brand / Name Header */}
-        <div className="flex items-center">
-          <button
-            onClick={() => setActiveTab('home')}
-            className="text-left group cursor-pointer"
-          >
-            <div className="font-black text-xl sm:text-2xl text-slate-100 uppercase tracking-tighter group-hover:text-emerald-400 transition flex items-center gap-2">
-              <span>{profile.name}</span>
-              <span className="text-xs font-mono font-normal text-slate-400 normal-case hidden sm:inline">
-                ({profile.chineseName})
-              </span>
-            </div>
-            <p className="mt-0.5 text-emerald-400 font-mono text-[11px] sm:text-xs tracking-widest uppercase italic">
-              [ Differential Geometry & Geometric Analysis ]
-            </p>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setActiveTab('home')}
+          className="text-left group cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 rounded"
+        >
+          <div className="font-serif font-semibold text-lg sm:text-xl text-heading tracking-tight group-hover:text-emerald-400 transition whitespace-nowrap flex items-center gap-2">
+            <span>{profile.name}</span>
+            <span className="hidden xl:inline text-xs font-sans font-normal text-slate-400">
+              ({profile.chineseName})
+            </span>
+          </div>
+        </button>
 
         {/* Desktop Nav Items */}
-        <nav className="hidden md:flex order-last w-full justify-center items-center gap-1.5 font-mono">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 font-sans">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-bold uppercase transition cursor-pointer ${
+                className={`flex items-center gap-1.5 rounded-md px-2.5 lg:px-3 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                   isActive
-                    ? 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-400/20'
-                    : 'text-slate-300 hover:text-emerald-400 border-b border-transparent hover:border-emerald-400 pb-0.5'
+                    ? 'bg-emerald-400 text-slate-950 shadow-sm'
+                    : 'text-slate-300 hover:text-emerald-400 hover:bg-slate-900/80'
                 }`}
               >
-                <i className={`fa-solid ${item.icon} text-[10px]`}></i>
+                <i className={`fa-solid ${item.icon} text-[10px] hidden lg:inline`} aria-hidden="true"></i>
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Right Tools & Active Node Simulation Status */}
-        <div className="flex w-full sm:w-auto items-center justify-between gap-3">
-          <div className="text-right flex flex-col items-end">
-            <button
-              onClick={onTriggerExplosion}
-              className="bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer shadow"
-              title="Click to explode node simulation!"
+        {/* Right Actions: CV & Theme Toggle */}
+        <div className="flex shrink-0 items-center gap-2">
+          {profile.cvLink && (
+            <a
+              href={profile.cvLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseDown={(event) => event.stopPropagation()}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 font-sans text-xs font-semibold tracking-wide text-slate-950 shadow-sm transition hover:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
-              Active Node Simulation
-            </button>
-            <p className="text-slate-500 font-mono text-[9px] sm:text-[10px] tracking-widest mt-0.5">
-              CLICK ANYWHERE TO EXPLODE
-            </p>
-          </div>
+              <FileText size={14} aria-hidden="true" />
+              <span>CV</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={switchTheme}
             onMouseDown={(event) => event.stopPropagation()}
             aria-label={`Switch to ${nextTheme} mode`}
             title={`Switch to ${nextTheme} mode`}
-            className="flex min-h-10 w-22 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold text-slate-100 hover:border-emerald-400 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 cursor-pointer"
+            className="flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-100 hover:border-emerald-400 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 cursor-pointer"
           >
-            {isDay ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
-            {isDay ? 'Night' : 'Day'}
+            {isDay ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+            <span className="hidden sm:inline">{isDay ? 'Night' : 'Day'}</span>
           </button>
         </div>
       </div>
 
       {/* Mobile Nav Menu Bar */}
-      <div className="md:hidden flex overflow-x-auto gap-2 px-4 py-2 bg-slate-950 border-t border-slate-800 scrollbar-none font-mono">
+      <nav aria-label="Primary navigation" className="md:hidden flex overflow-x-auto gap-1.5 px-4 py-2 bg-slate-950 border-t border-slate-800 scrollbar-none font-sans">
         {navItems.map((item) => (
           <button
             key={item.id}
+            type="button"
+            aria-current={activeTab === item.id ? 'page' : undefined}
             onClick={() => setActiveTab(item.id)}
-            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold uppercase whitespace-nowrap transition cursor-pointer ${
+            className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
               activeTab === item.id
                 ? 'bg-emerald-400 text-slate-950'
-                : 'text-slate-300 hover:text-emerald-400'
+                : 'text-slate-300 hover:text-emerald-400 hover:bg-slate-900/80'
             }`}
           >
-            <i className={`fa-solid ${item.icon} text-[10px]`}></i>
+            <i className={`fa-solid ${item.icon} text-[10px]`} aria-hidden="true"></i>
             <span>{item.label}</span>
           </button>
         ))}
-      </div>
+      </nav>
     </header>
   );
 };

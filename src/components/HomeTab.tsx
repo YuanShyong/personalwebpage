@@ -5,10 +5,9 @@ import { FormattedMathText } from './KatexMath';
 interface HomeTabProps {
   home: HomeConfig;
   onNavigateTab: (tab: string) => void;
-  onExplode?: () => void;
 }
 
-export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode }) => {
+export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab }) => {
   const ann = home.announcement || home.highlightBadge;
   const isAnnEnabled = home.announcement ? home.announcement.enabled !== false : !!home.highlightBadge;
 
@@ -58,22 +57,17 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
 
       {/* 01 About Section */}
       <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-              01
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
-              Biography & Profile
-            </h2>
-          </div>
+        <div className="border-b border-slate-800/80 pb-4">
+          <h2 className="font-serif font-semibold text-2xl sm:text-3xl tracking-tight text-heading">
+            About
+          </h2>
         </div>
 
-        <p className="text-base sm:text-lg font-mono text-emerald-400/90 leading-relaxed italic">
-          "{home.tagline}"
+        <p className="font-serif italic text-base sm:text-lg text-emerald-400/90 leading-relaxed max-w-3xl">
+          {home.tagline}
         </p>
 
-        <div className="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+        <div className="space-y-4 text-slate-300 text-[15px] sm:text-base leading-7 font-sans max-w-3xl">
           {home.bioParagraphs.map((para, idx) => (
             <p key={idx}>
               <FormattedMathText text={para} />
@@ -82,49 +76,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
         </div>
       </section>
 
-      {/* 02 Interactive Simulation Box */}
-      <section className="bg-slate-950/80 border-l-2 border-emerald-400 border-y border-r border-slate-800 p-6 rounded-xl shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="space-y-2 text-center sm:text-left">
-          <div className="flex items-center justify-center sm:justify-start gap-3">
-            <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-              02
-            </div>
-            <div className="bg-emerald-400 text-slate-950 px-2.5 py-0.5 text-[11px] font-bold uppercase font-mono tracking-wider">
-              Active Node Simulation
-            </div>
-          </div>
-          <h3 className="text-xl font-bold uppercase tracking-tight text-heading mt-2">
-            Topological Node Chaos & Physics
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed">
-            Simulating particle interactions as a metaphor for information decay and mean curvature flows. Click anywhere on the viewport to detonate geometric node bursts!
-          </p>
-        </div>
-
-        <button
-          onClick={onExplode}
-          className="shrink-0 bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-5 py-2.5 font-bold uppercase tracking-wider text-xs font-mono shadow-lg transition cursor-pointer flex items-center gap-2"
-        >
-          <i className="fa-solid fa-burst text-slate-950"></i>
-          <span>Explode Nodes Now</span>
-        </button>
-      </section>
-
-      {/* 03 Quick Access Cards */}
+      {/* Quick Access Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Research Overview */}
         <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800 rounded-xl p-6 shadow-xl backdrop-blur-md flex flex-col justify-between group">
           <div>
             <div className="flex items-center justify-between mb-4 border-b border-slate-800/80 pb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-full border border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400">
-                  R
-                </div>
-                <h3 className="font-bold text-lg uppercase tracking-tight text-heading">Research Focus</h3>
-              </div>
+              <h3 className="font-serif font-semibold text-xl text-heading">Research Focus</h3>
               <button
                 onClick={() => onNavigateTab('research')}
-                className="text-xs font-mono text-emerald-400 hover:underline uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+                className="font-sans text-xs font-medium text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <span>Explore</span>
                 <i className="fa-solid fa-arrow-right text-[10px]"></i>
@@ -147,15 +108,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({ home, onNavigateTab, onExplode
         <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800 rounded-xl p-6 shadow-xl backdrop-blur-md flex flex-col justify-between group">
           <div>
             <div className="flex items-center justify-between mb-4 border-b border-slate-800/80 pb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-full border border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400">
-                  T
-                </div>
-                <h3 className="font-bold text-lg uppercase tracking-tight text-heading">Teaching</h3>
-              </div>
+              <h3 className="font-serif font-semibold text-xl text-heading">Teaching</h3>
               <button
                 onClick={() => onNavigateTab('teaching')}
-                className="text-xs font-mono text-emerald-400 hover:underline uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+                className="font-sans text-xs font-medium text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <span>View</span>
                 <i className="fa-solid fa-arrow-right text-[10px]"></i>

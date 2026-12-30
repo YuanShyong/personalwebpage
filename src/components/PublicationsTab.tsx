@@ -58,25 +58,18 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header & Search Bar */}
       <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-              01
-            </div>
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
-                Publications & Preprints
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-sans">
-                Peer-reviewed journal articles and research preprints in geometric analysis.
-              </p>
-            </div>
-          </div>
+        <div className="border-b border-slate-800 pb-4">
+          <h2 className="font-serif font-semibold text-2xl sm:text-3xl tracking-tight text-heading">
+            Publications &amp; Preprints
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1 font-sans">
+            Peer-reviewed journal articles and research preprints in geometric analysis.
+          </p>
         </div>
 
         {/* Search Input & Tags */}
         <div className="flex flex-col md:flex-row gap-3">
-          <div className="relative flex-1 font-mono">
+          <div className="relative flex-1 font-sans">
             <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-emerald-400 text-xs"></i>
             <input
               type="text"
@@ -96,10 +89,10 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
           </div>
 
           {/* Tag Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 font-sans text-xs">
             <button
               onClick={() => setSelectedTag(null)}
-              className={`px-3 py-1.5 uppercase font-bold transition cursor-pointer ${
+              className={`px-3 py-1.5 font-medium transition cursor-pointer ${
                 selectedTag === null
                   ? 'bg-emerald-400 text-slate-950 shadow'
                   : 'bg-slate-900 text-slate-400 hover:text-emerald-400 border border-slate-800'
@@ -111,7 +104,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
               <button
                 key={tag}
                 onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
-                className={`px-2.5 py-1.5 uppercase font-bold transition cursor-pointer ${
+                className={`px-2.5 py-1.5 font-medium transition cursor-pointer ${
                   selectedTag === tag
                     ? 'bg-emerald-400 text-slate-950 shadow'
                     : 'bg-slate-900/90 text-slate-400 hover:text-emerald-400 border border-slate-800'
@@ -132,7 +125,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
       )}
       {sections.map(({ title, papers }) => (
         <section key={title} className="space-y-4">
-          <h3 className="border-b border-slate-800 pb-3 text-xl font-bold uppercase tracking-tight text-heading">
+          <h3 className="border-b border-slate-800 pb-3 font-serif font-semibold text-xl sm:text-2xl tracking-tight text-heading">
             {title}
           </h3>
           {papers.map(pub => (
@@ -141,10 +134,10 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
               className="bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-6 shadow-xl backdrop-blur-md space-y-3 transition group"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                <h4 className="font-bold text-base sm:text-lg text-heading group-hover:text-blue-300 transition">
+                <h4 className="font-serif font-semibold text-lg sm:text-xl leading-snug text-heading group-hover:text-blue-300 transition">
                   <FormattedMathText text={pub.title} />
                 </h4>
-                <span className="self-start sm:self-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">
+                <span className="self-start sm:self-auto shrink-0 font-mono text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-700">
                   {pub.year}
                 </span>
               </div>
@@ -158,7 +151,7 @@ export const PublicationsTab: React.FC<PublicationsTabProps> = ({ publications }
               </div>
 
               {pub.abstract && (
-                <p className="text-xs text-slate-400 leading-relaxed bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80">
+                <p className="text-sm text-slate-400 leading-relaxed max-w-3xl bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80">
                   <FormattedMathText text={pub.abstract} />
                 </p>
               )}

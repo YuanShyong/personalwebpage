@@ -21,18 +21,13 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* 01 Research Overview Statement */}
       <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-              01
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-heading">
-              Research Statement
-            </h2>
-          </div>
+        <div className="border-b border-slate-800/80 pb-4">
+          <h2 className="font-serif font-semibold text-2xl sm:text-3xl tracking-tight text-heading">
+            Research Statement
+          </h2>
         </div>
 
-        <div className="space-y-3.5 text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
+        <div className="space-y-4 text-slate-300 text-[15px] sm:text-base leading-7 font-sans max-w-3xl">
           {data.researchStatement.split(/\n\s*\n/).map((para, idx) => (
             <p key={idx}>
               <FormattedMathText text={para.trim()} />
@@ -45,12 +40,9 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
 
       {/* 03 Research Categories */}
       <section className="space-y-4">
-        <div className="flex items-center gap-4 border-b border-slate-800 pb-3">
-          <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-            03
-          </div>
-          <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
-            Research Themes & Problem Areas
+        <div className="border-b border-slate-800 pb-3">
+          <h3 className="font-serif font-semibold text-xl sm:text-2xl tracking-tight text-heading">
+            Research Themes &amp; Problem Areas
           </h3>
         </div>
 
@@ -65,7 +57,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
                   <i className={`${cat.icon || 'fa-solid fa-shapes'} text-lg`}></i>
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-heading uppercase tracking-tight font-mono">{cat.title}</h4>
+                  <h4 className="font-serif font-semibold text-lg text-heading">{cat.title}</h4>
                   {cat.description && (
                     <p className="text-xs text-slate-400">{cat.description}</p>
                   )}
@@ -91,22 +83,17 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
       {talks.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-3">
-            <div className="flex items-center gap-4">
-              <div className="w-8 h-8 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold font-mono text-emerald-400 shrink-0">
-                04
-              </div>
-              <h3 className="text-xl font-bold uppercase tracking-tight text-heading">
-                Academic Talks & Presentations
-              </h3>
-            </div>
+            <h3 className="font-serif font-semibold text-xl sm:text-2xl tracking-tight text-heading">
+              Academic Talks &amp; Presentations
+            </h3>
 
             {/* Talk Filters */}
-            <div className="flex items-center gap-1.5 font-mono text-xs self-start sm:self-auto bg-slate-900 p-1 rounded-lg border border-slate-800">
+            <div className="flex items-center gap-1.5 font-sans text-xs self-start sm:self-auto bg-slate-900 p-1 rounded-lg border border-slate-800">
               {(['all', 'upcoming', 'past'] as const).map((filter) => (
                 <button
                   key={filter}
                   onClick={() => setTalkFilter(filter)}
-                  className={`px-3 py-1 rounded text-xs uppercase font-bold transition cursor-pointer ${
+                  className={`px-3 py-1 rounded text-xs capitalize font-medium transition cursor-pointer ${
                     talkFilter === filter
                       ? 'bg-emerald-400 text-slate-950 shadow'
                       : 'text-slate-400 hover:text-heading'
@@ -138,7 +125,7 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
                   </div>
 
                   {talk.title && (
-                    <h4 className="text-base font-bold text-heading font-mono">
+                    <h4 className="font-serif font-semibold text-base sm:text-lg text-heading">
                       <FormattedMathText text={talk.title} />
                     </h4>
                   )}
@@ -171,18 +158,18 @@ export const ResearchTab: React.FC<ResearchTabProps> = ({ data, talks = [] }) =>
       {/* Collaborators */}
       {data.collaborators && data.collaborators.length > 0 && (
         <section className="bg-slate-950/80 border-l-2 border-emerald-500/40 border-y border-r border-slate-800/80 rounded-xl p-6 shadow-xl backdrop-blur-md space-y-4">
-          <h3 className="text-lg font-bold text-heading uppercase tracking-tight font-mono flex items-center gap-2 border-b border-slate-800 pb-3">
-            <i className="fa-solid fa-users text-emerald-400"></i>
-            <span>Co-Authors & Collaborators</span>
+          <h3 className="font-serif font-semibold text-xl text-heading flex items-center gap-2 border-b border-slate-800 pb-3">
+            <i className="fa-solid fa-users text-emerald-400 text-base"></i>
+            <span>Co-Authors &amp; Collaborators</span>
           </h3>
-          <div className="flex flex-wrap gap-2.5 font-mono text-xs">
+          <div className="flex flex-wrap gap-2.5 font-sans text-xs">
             {data.collaborators.map((c, idx) => (
               <a
                 key={idx}
                 href={c.url || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-emerald-400 text-slate-200 hover:text-slate-950 border border-slate-800 transition shadow-sm font-semibold uppercase"
+                className="group inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-emerald-400 text-slate-200 hover:text-slate-950 border border-slate-800 transition shadow-sm font-medium"
               >
                 <i className="fa-solid fa-user-graduate text-emerald-400 group-hover:text-slate-950"></i>
                 <span>{c.name}</span>

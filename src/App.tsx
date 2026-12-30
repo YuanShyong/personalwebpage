@@ -18,7 +18,6 @@ import { ContactTab } from './components/ContactTab';
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
-  const [explodeTrigger, setExplodeTrigger] = useState<number>(0);
 
   // Helper to find all courses across all teaching experiences
   const allCourses: Course[] = teachingConfig.experience.flatMap(
@@ -65,10 +64,7 @@ export default function App() {
         window.location.hash = '';
       }
     }
-  };
-
-  const handleTriggerExplosion = () => {
-    setExplodeTrigger((prev) => prev + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -81,16 +77,12 @@ export default function App() {
         profile={siteConfig.profile}
         activeTab={activeTab}
         setActiveTab={handleTabChange}
-        onTriggerExplosion={handleTriggerExplosion}
       />
 
       {/* Main Container */}
-      <div className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4">
-        {/* Profile Hero Card */}
-        <HeroProfile
-          profile={siteConfig.profile}
-          onExplode={handleTriggerExplosion}
-        />
+      <div className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        {/* Profile Hero Card (Home tab only) */}
+        {activeTab === 'home' && <HeroProfile profile={siteConfig.profile} />}
 
         {/* Tab Content Router */}
         <main className="mb-12">
@@ -98,7 +90,6 @@ export default function App() {
             <HomeTab
               home={siteConfig.home}
               onNavigateTab={handleTabChange}
-              onExplode={handleTriggerExplosion}
             />
           )}
 
